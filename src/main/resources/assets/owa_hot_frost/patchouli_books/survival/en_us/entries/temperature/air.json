@@ -22,7 +22,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Cooling a house$(): in the desert, a few $(l)soul lanterns$() or $(l)soul torches$() inside, or a pool of water, keep it cool. In the cold, a $(l)campfire$() or $(l)lanterns$() keep it warm. A closed room with 4 of them works best: see $(l)Warm Rooms$()."
+      "text": "$(l)Cooling a house$(): in the desert, a few $(l)soul lanterns$() or $(l)soul torches$() inside, or a pool of water, keep it cool. In the cold, a $(l)campfire$() or $(l)lanterns$() keep it warm. A closed room with a few of them works best: see $(l)Warm Rooms$()."
     }
   ]
 }

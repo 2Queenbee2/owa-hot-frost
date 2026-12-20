@@ -54,6 +54,11 @@ public final class Climate {
         if ((room & 4) != 0) t = Math.min(t, c.roomCoolAir);
         if (st != null && room != st.room) {
             String msg = (room & 6) == 6 ? "This room is comfortable." : (room & 2) != 0 ? "This room is warm." : (room & 4) != 0 ? "This room is cool." : null;
+            if (msg == null && room != 0 && Room.lastNeed > 0) {
+                boolean hot = t > c.comfortHigh;
+                int have = hot ? Room.lastCool : Room.lastWarm;
+                if (hot || t < c.comfortLow) msg = "This room needs " + (Room.lastNeed - have) + " more " + (hot ? "soul lantern" : "lantern") + (Room.lastNeed - have == 1 ? "" : "s") + " to stay " + (hot ? "cool." : "warm.");
+            }
             if (msg != null) p.displayClientMessage(net.minecraft.network.chat.Component.literal(msg).withStyle(
                     (room & 4) != 0 && (room & 2) == 0 ? net.minecraft.ChatFormatting.AQUA : net.minecraft.ChatFormatting.GOLD), true);
             st.room = room;

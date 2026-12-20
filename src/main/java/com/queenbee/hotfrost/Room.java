@@ -18,6 +18,9 @@ import java.util.Set;
  * enough soul lanterns/torches make it cool.
  */
 public final class Room {
+    /** Lights the last checked room needs / has (for the hint message). */
+    public static int lastNeed, lastWarm, lastCool;
+
     /** 0 = not a room, 1 = a room, flags: 2 warm, 4 cool. */
     public static int check(ServerLevel lvl, BlockPos start, SurvivalConfig.Settings c) {
         if (!c.rooms) return 0;
@@ -50,7 +53,10 @@ public final class Room {
         }
         if (!opening) return 0;
         for (BlockPos in : inside) { int k = light(lvl.getBlockState(in), c); if (k > 0) warm++; else if (k < 0) cool++; }
-        int need = Math.max(1, c.roomLightsNeeded);
+        // small huts need few lights, big rooms more: 1 per roomAirPerLight air blocks, between roomLightsMin and roomLightsNeeded
+        int need = Math.max(Math.max(1, c.roomLightsMin), Math.min(Math.max(1, c.roomLightsNeeded),
+                (int) Math.ceil(inside.size() / (double) Math.max(1, c.roomAirPerLight))));
+        lastNeed = need; lastWarm = warm; lastCool = cool;
         return 1 | (warm >= need ? 2 : 0) | (cool >= need ? 4 : 0);
     }
 

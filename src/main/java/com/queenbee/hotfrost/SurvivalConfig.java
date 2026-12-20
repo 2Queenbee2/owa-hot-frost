@@ -62,10 +62,10 @@ public final class SurvivalConfig {
         public String _shelterReadme = "Multipliers on how fast you heat up or cool down. Lower = gentler. Sheltered = no sky above you.";
         public float shelterFactor = 0.6f, ownLandFactor = 0.75f;
         public String _roomReadme = "A room = walls, a roof and a floor all round, with at least one door, trapdoor, gate, glass or pane. "
-                + "With roomLightsNeeded of roomWarmLights in it (placed on walls/ceiling/floor) the air is at least roomWarmAir; "
+                + "Lights needed = 1 per roomAirPerLight air blocks inside, at least roomLightsMin, at most roomLightsNeeded. With that many roomWarmLights in it (placed on walls/ceiling/floor) the air is at least roomWarmAir; "
                 + "with that many roomCoolLights it is at most roomCoolAir. Rooms bigger than roomMaxSize air blocks don't count.";
         public boolean rooms = true;
-        public int roomLightsNeeded = 4, roomMaxSize = 400;
+        public int roomLightsNeeded = 8, roomLightsMin = 2, roomAirPerLight = 40, roomMaxSize = 400;
         public float roomWarmAir = 0.7f, roomCoolAir = 0.9f;
         public List<String> roomWarmLights = new java.util.ArrayList<>(List.of("minecraft:lantern", "minecraft:torch", "minecraft:wall_torch",
                 "minecraft:campfire", "minecraft:fire", "minecraft:furnace", "minecraft:smoker", "minecraft:blast_furnace"));
@@ -130,12 +130,13 @@ public final class SurvivalConfig {
                     if (settings.heldItems != null) for (String k : new String[]{"minecraft:soul_torch", "minecraft:soul_lantern"}) settings.heldItems.put(k, d.heldItems.get(k));
                     settings.configVersion = 2;
                 }
+                if (settings.configVersion < 4) { settings.roomLightsNeeded = 8; }   // rooms now scale with size
                 if (settings.configVersion < 3) {   // vampires now drink blood instead of having no thirst
                     if (settings.noThirstRaces != null) { settings.noThirstRaces = new java.util.ArrayList<>(settings.noThirstRaces); settings.noThirstRaces.remove("vampire"); }
                     if (settings.bloodThirstRaces == null) settings.bloodThirstRaces = new java.util.ArrayList<>(List.of("vampire"));
                 }
             }
-            settings.configVersion = 3;
+            settings.configVersion = 4;
             Files.createDirectories(f.getParent());
             Files.writeString(f, GSON.toJson(settings), StandardCharsets.UTF_8);
         } catch (Exception e) {
