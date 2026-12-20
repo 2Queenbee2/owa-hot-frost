@@ -34,6 +34,17 @@ public final class SurvivalConfig {
         public Map<String, Float> dimensionOffsets = new LinkedHashMap<>(Map.of("minecraft:the_nether", 0.4f, "minecraft:the_end", -0.8f));
         public float nightCooling = 0.25f, rainCooling = 0.2f, waterCooling = 0.3f, caveTemperature = 0.7f, altitudeCoolingPer100 = 0.6f;
 
+        public String _moreReadme = "sunWarming: open sky on a clear day, strongest at noon. Snow layers / powder snow at your feet cool you. "
+                + "After water or rain you stay wet for wetSeconds, cooling by up to wetCooling as you dry. heldItems: item id -> warmth (+) or cold (-) while held in either hand.";
+        public float sunWarming = 0.2f, snowCooling = 0.1f, powderSnowCooling = 0.3f, wetCooling = 0.2f, onFireHeat = 1.0f;
+        public int wetSeconds = 30;
+        public Map<String, Float> heldItems = new LinkedHashMap<>(Map.ofEntries(
+                Map.entry("minecraft:torch", 0.12f), Map.entry("minecraft:soul_torch", 0.08f), Map.entry("minecraft:lantern", 0.1f),
+                Map.entry("minecraft:soul_lantern", 0.07f), Map.entry("minecraft:lava_bucket", 0.4f), Map.entry("minecraft:blaze_rod", 0.2f),
+                Map.entry("minecraft:magma_block", 0.15f), Map.entry("minecraft:campfire", 0.1f), Map.entry("minecraft:ice", -0.1f),
+                Map.entry("minecraft:packed_ice", -0.15f), Map.entry("minecraft:blue_ice", -0.2f), Map.entry("minecraft:snowball", -0.04f),
+                Map.entry("minecraft:snow_block", -0.06f), Map.entry("minecraft:powder_snow_bucket", -0.2f)));
+
         public String _sourcesReadme = "Blocks near you (within sourceRadius) warm (+) or cool (-) the air, fading with distance. Furnaces and campfires only count while lit.";
         public int sourceRadius = 4;
         public Map<String, Float> heatSources = new LinkedHashMap<>(Map.ofEntries(

@@ -10,7 +10,15 @@
     },
     {
       "type": "patchouli:text",
+      "text": "$(li)$(l)Sunshine$(): open sky on a clear day warms you, most at midday. Shade or a roof takes it away.$(li)$(l)Wet$(): after water or rain you stay chilly until you dry off (about 30 seconds).$(li)$(l)Snow$() under your feet cools you; $(l)powder snow$() a lot.$(li)Being $(l)on fire$() heats you fast."
+    },
+    {
+      "type": "patchouli:text",
       "text": "Blocks near you change the air too: $(l)campfires, fire, lava, torches, lanterns, magma$() and lit $(l)furnaces$() warm it; $(l)ice and snow$() cool it. The closer, the stronger."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)In your hands$(): a torch, lantern, blaze rod or lava bucket warms you. Ice, packed or blue ice, snowballs and a powder snow bucket cool you. Either hand works."
     }
   ]
 }

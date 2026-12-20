@@ -13,7 +13,7 @@ import java.util.Map;
 /** The air temperature around a player, on the vanilla biome scale (snow ~0, plains 0.8, desert 2). */
 public final class Climate {
 
-    public static float air(ServerPlayer p, SurvivalConfig.Settings c) {
+    public static float air(ServerPlayer p, SurvivalConfig.Settings c, Stats st) {
         ServerLevel lvl = p.serverLevel();
         BlockPos pos = p.blockPosition();
         Biome biome = lvl.getBiome(pos).value();
@@ -37,8 +37,30 @@ public final class Climate {
             if (lvl.isRainingAt(pos.above())) t -= c.rainCooling;
             else if (lvl.isRaining() && biome.coldEnoughToSnow(pos)) t -= c.rainCooling * 1.5f;
         }
+        if (skyWorld && sky && !lvl.isRaining()) {   // sunshine: strongest at noon
+            long time = lvl.getDayTime() % 24000L;
+            if (time < 12000) t += c.sunWarming * (float) Math.sin(Math.PI * time / 12000.0);
+        }
         if (p.isInWaterOrBubble()) t -= c.waterCooling;
+        else if (st != null && st.wet > 0) t -= c.wetCooling * st.wet / (float) Math.max(1, c.wetSeconds);
+        var feet = lvl.getBlockState(pos);
+        if (feet.is(net.minecraft.world.level.block.Blocks.POWDER_SNOW)) t -= c.powderSnowCooling;
+        else if (feet.is(net.minecraft.world.level.block.Blocks.SNOW)) t -= c.snowCooling;
+        if (p.isOnFire()) t += c.onFireHeat;
+        t += held(p, c);
         return t + sources(lvl, pos, c);
+    }
+
+    /** Warm or cold things in either hand. */
+    static float held(ServerPlayer p, SurvivalConfig.Settings c) {
+        if (c.heldItems == null || c.heldItems.isEmpty()) return 0;
+        float sum = 0;
+        for (var st : new net.minecraft.world.item.ItemStack[]{p.getMainHandItem(), p.getOffhandItem()}) {
+            if (st.isEmpty()) continue;
+            Float v = c.heldItems.get(net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()).toString());
+            if (v != null) sum += v;
+        }
+        return sum;
     }
 
     /** Warmth or cold from blocks nearby, fading with distance. */

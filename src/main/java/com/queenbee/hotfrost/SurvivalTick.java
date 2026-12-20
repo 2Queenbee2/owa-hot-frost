@@ -55,7 +55,8 @@ public final class SurvivalTick {
     }
 
     private static void temperature(ServerPlayer p, Stats s, SurvivalConfig.Settings c) {
-        float air = Climate.air(p, c);
+        if (p.isInWaterOrRain()) s.wet = c.wetSeconds; else if (s.wet > 0) s.wet--;
+        float air = Climate.air(p, c, s);
         if (p.hasEffect(Survival.WARMED)) air += c.drinkWarmth;
         if (p.hasEffect(Survival.COOLED)) air -= c.drinkWarmth;
         s.lastLevel = air;
