@@ -1,0 +1,2 @@
+{ "configVersion": 5, "rooms": true, "roomFloorPerLight": 9, "roomMaxSize": 300,
+  "roomWarmLights": ["minecraft:lantern", "minecraft:torch"], "roomCoolLights": ["minecraft:soul_lantern"] }

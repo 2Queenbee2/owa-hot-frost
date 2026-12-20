@@ -18,7 +18,7 @@ jobs:
           gradle-version: '8.10.2'
       - name: Boot a dedicated server
         run: |
-          mkdir -p run && echo "eula=true" > run/eula.txt
+          mkdir -p run/config && echo "eula=true" > run/eula.txt && cp smoke-config/* run/config/
           printf "online-mode=false\nspawn-protection=0\nlevel-type=minecraft\\:flat\n" > run/server.properties
           mkfifo in.fifo
           (gradle runServer --stacktrace < in.fifo > server.log 2>&1; echo "EXIT $?" >> server.log) &
@@ -32,6 +32,10 @@ jobs:
           grep -nE "ERROR|Exception|Caused by|crash|FATAL" server.log | grep -viE "Failed to load .*yggdrasil|realms|narrator|RenderSystem" | head -80 || true
           grep -q 'Done (' server.log || { echo "SERVER DID NOT START"; tail -150 server.log; exit 1; }
           if grep -qE "Exception|Caused by" server.log; then echo "EXCEPTIONS IN LOG"; exit 1; fi
+      - name: Check old config was upgraded
+        run: |
+          cat run/config/owa_hot_frost.json | python3 -c "import json,sys; d=json.load(sys.stdin); print('version', d['configVersion'], 'maxSize', d['roomMaxSize'], 'warm', d['roomWarmLights']); assert d['configVersion']==6 and d['roomMaxSize']==300 and isinstance(d['roomWarmLights'], dict)"
+          ! grep -q "Couldn't read" server.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
