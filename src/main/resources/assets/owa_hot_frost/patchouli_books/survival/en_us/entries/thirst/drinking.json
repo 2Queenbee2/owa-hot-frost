@@ -1,0 +1,16 @@
+{
+  "name": "Drinking",
+  "icon": "minecraft:glass_bottle",
+  "category": "owa_hot_frost:thirst",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Water bottle$(): a little thirst, but it may give you $(l)Thirst Sickness$()$(li)$(l)Purified Water$(): plenty of thirst, never sick$(li)$(l)Sneak + right-click$() water with an empty hand to take a sip. Rain water (out in the open while it rains) is always clean."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Milk, honey, berries, melon, soups, stews, juices, teas and other drinks from your food mods also help.$(br2)$(l)Thirst Sickness$() makes you thirsty and hungry for a while. Purify your water to avoid it."
+    }
+  ]
+}

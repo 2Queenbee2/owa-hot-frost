@@ -1,0 +1,63 @@
+package com.queenbee.hotfrost;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
+import java.util.Map;
+
+/** The air temperature around a player, on the vanilla biome scale (snow ~0, plains 0.8, desert 2). */
+public final class Climate {
+
+    public static float air(ServerPlayer p, SurvivalConfig.Settings c) {
+        ServerLevel lvl = p.serverLevel();
+        BlockPos pos = p.blockPosition();
+        Biome biome = lvl.getBiome(pos).value();
+        float t = biome.getBaseTemperature();
+        boolean skyWorld = lvl.dimensionType().hasSkyLight();
+        boolean sky = lvl.canSeeSky(pos.above());
+        int sea = lvl.getSeaLevel();
+
+        if (skyWorld && pos.getY() > 100) t -= (pos.getY() - 100) / 100f * c.altitudeCoolingPer100;
+        if (skyWorld && !sky && pos.getY() < sea - 8) {
+            float depth = Math.min(1f, (sea - 8 - pos.getY()) / 24f);
+            t = t * (1 - depth) + c.caveTemperature * depth;
+        }
+        if (skyWorld && sky) {
+            long time = lvl.getDayTime() % 24000L;
+            if (time > 13000 && time < 23000) t -= c.nightCooling;
+            if (lvl.isRainingAt(pos.above())) t -= c.rainCooling;
+            else if (lvl.isRaining() && biome.coldEnoughToSnow(pos)) t -= c.rainCooling * 1.5f;
+        }
+        if (p.isInWaterOrBubble()) t -= c.waterCooling;
+        return t + sources(lvl, pos, c);
+    }
+
+    /** Warmth or cold from blocks nearby, fading with distance. */
+    static float sources(ServerLevel lvl, BlockPos at, SurvivalConfig.Settings c) {
+        Map<Block, Float> map = SurvivalConfig.sources();
+        if (map.isEmpty()) return 0;
+        int r = Math.max(1, Math.min(8, c.sourceRadius));
+        float sum = 0;
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dx = -r; dx <= r; dx++) for (int dy = -r; dy <= r; dy++) for (int dz = -r; dz <= r; dz++) {
+            m.set(at.getX() + dx, at.getY() + dy, at.getZ() + dz);
+            BlockState st = lvl.getBlockState(m);
+            Float v = map.get(st.getBlock());
+            if (v == null) continue;
+            if (st.hasProperty(BlockStateProperties.LIT) && !st.getValue(BlockStateProperties.LIT)) continue;
+            float d = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
+            float w = 1f - d / (r + 1f);
+            if (w > 0) sum += v * w;
+        }
+        return Math.max(-1f, Math.min(1.2f, sum));
+    }
+
+    static boolean onOwnLand(ServerPlayer p) { return Links.onOwnLand(p); }
+
+    private Climate() {}
+}

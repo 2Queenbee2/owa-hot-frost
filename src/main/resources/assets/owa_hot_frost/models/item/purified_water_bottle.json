@@ -1,0 +1,1 @@
+{ "parent": "minecraft:item/generated", "textures": { "layer0": "owa_hot_frost:item/purified_water_bottle" } }

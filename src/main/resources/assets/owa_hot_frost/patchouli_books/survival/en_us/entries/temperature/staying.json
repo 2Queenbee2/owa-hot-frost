@@ -1,0 +1,16 @@
+{
+  "name": "Staying Comfortable",
+  "icon": "minecraft:leather_chestplate",
+  "category": "owa_hot_frost:temperature",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(l)Shelter$(): with a roof over your head, the weather affects you less$(li)$(l)Your kingdom's land$() is gentler too$(li)$(l)Leather armor$() keeps you warm (more insulation is coming soon)$(li)Light a $(l)campfire$() in the cold, or find shade and water in the heat"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Hot drinks and soups$() give $(l)Warm Belly$(): the air feels warmer for 2 minutes.$(br2)$(l)Juices, melon$() and $(l)purified water$() give $(l)Cooled Down$(): the air feels cooler for 2 minutes."
+    }
+  ]
+}

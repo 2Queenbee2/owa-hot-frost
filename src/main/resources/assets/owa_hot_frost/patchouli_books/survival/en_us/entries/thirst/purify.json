@@ -1,0 +1,12 @@
+{
+  "name": "Purified Water",
+  "icon": "owa_hot_frost:purified_water_bottle",
+  "category": "owa_hot_frost:thirst",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Cook a $(l)water bottle$() in a $(l)furnace$() or on a $(l)campfire$() to get $(l)Purified Water$(). It stacks to 16 and gives you back the bottle."
+    }
+  ]
+}

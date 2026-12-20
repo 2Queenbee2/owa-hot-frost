@@ -1,0 +1,16 @@
+{
+  "name": "Your Body Temperature",
+  "icon": "minecraft:campfire",
+  "category": "owa_hot_frost:temperature",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Your body temperature runs from $(l)freezing$() to $(l)overheating$(). The middle is comfortable.$(br2)The $(l)thermometer$() on your hotbar shows it: blue is cold, red is hot, and the white mark is you."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "When the air is too cold or too hot, your body slowly follows it. In mild air you drift back to normal.$(br2)$(li)Very cold: you get hungry faster$(li)Very hot: you get thirsty faster$(li)Extreme: you slow down, then take damage"
+    }
+  ]
+}

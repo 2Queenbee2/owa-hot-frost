@@ -1,0 +1,16 @@
+{
+  "name": "Thirst",
+  "icon": "minecraft:potion",
+  "category": "owa_hot_frost:thirst",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "The $(l)water drops$() on your hotbar are your thirst. It drains slowly, and faster when you sprint, fight or are too hot.$(br2)At 6 or below you can't sprint. At 0 you start taking damage, like starving."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Vampires$() don't get thirsty: their blood takes care of it."
+    }
+  ]
+}

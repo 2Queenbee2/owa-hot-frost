@@ -1,0 +1,12 @@
+{
+  "name": "Commands",
+  "icon": "minecraft:paper",
+  "category": "owa_hot_frost:commands",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)$(cmd)/survival$(): how warm and thirsty you are$(li)$(cmd)/survival guide$(): a new copy of this book$(br2)Staff:$(li)$(cmd)/survival admin set temp <player> <-100..100>$()$(li)$(cmd)/survival admin set thirst <player> <0..20>$()$(li)$(cmd)/survival admin reload$()"
+    }
+  ]
+}

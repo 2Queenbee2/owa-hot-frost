@@ -1,0 +1,33 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+
+[[mods]]
+modId = "owa_hot_frost"
+version = "0.1.0"
+displayName = "OWA: Hot & Frost"
+authors = "QueenBee"
+description = '''
+Body temperature, thirst and armor insulation for OWA: Origins. Steel bears the heat, Beast bears the cold.
+'''
+
+[[dependencies.owa_hot_frost]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.owa_hot_frost]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1,1.22)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.owa_hot_frost]]
+modId = "origins_factions"
+type = "optional"
+versionRange = "[0.7.2,)"
+ordering = "AFTER"
+side = "BOTH"

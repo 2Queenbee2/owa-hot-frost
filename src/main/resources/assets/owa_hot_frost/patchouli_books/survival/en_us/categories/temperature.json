@@ -1,0 +1,6 @@
+{
+  "name": "Temperature",
+  "description": "Hot and cold.",
+  "icon": "minecraft:campfire",
+  "sortnum": 0
+}

@@ -1,0 +1,105 @@
+package com.queenbee.hotfrost;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.neoforged.fml.loading.FMLPaths;
+
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/** config/owa_hot_frost.json: temperature and thirst. Edit it and run /survival admin reload. */
+public final class SurvivalConfig {
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+
+    public static class Settings {
+        public String _readme = "Temperature and thirst. Body temperature runs from -100 (freezing) to 100 (overheating); 0 is comfortable. "
+                + "Thirst runs 0-20 like hunger. Run /survival admin reload after editing.";
+        public boolean temperature = true;
+        public boolean thirst = true;
+
+        public String _climateReadme = "Climate uses each biome's vanilla temperature (snowy ~0, plains 0.8, desert 2.0). Between comfortLow and comfortHigh "
+                + "you slowly return to 0; outside it your body temperature moves by (distance outside) x driveScale per second, capped at maxDrivePerSecond.";
+        public float comfortLow = 0.35f, comfortHigh = 1.05f, driveScale = 4f, maxDrivePerSecond = 5f, recoverPercent = 8f;
+        public float nightCooling = 0.25f, rainCooling = 0.2f, waterCooling = 0.3f, caveTemperature = 0.7f, altitudeCoolingPer100 = 0.6f;
+
+        public String _sourcesReadme = "Blocks near you (within sourceRadius) warm (+) or cool (-) the air, fading with distance. Furnaces and campfires only count while lit.";
+        public int sourceRadius = 4;
+        public Map<String, Float> heatSources = new LinkedHashMap<>(Map.ofEntries(
+                Map.entry("minecraft:lava", 0.6f), Map.entry("minecraft:fire", 0.4f), Map.entry("minecraft:soul_fire", 0.3f),
+                Map.entry("minecraft:campfire", 0.5f), Map.entry("minecraft:soul_campfire", 0.3f),
+                Map.entry("minecraft:torch", 0.06f), Map.entry("minecraft:wall_torch", 0.06f), Map.entry("minecraft:lantern", 0.05f),
+                Map.entry("minecraft:magma_block", 0.15f), Map.entry("minecraft:furnace", 0.25f), Map.entry("minecraft:blast_furnace", 0.3f),
+                Map.entry("minecraft:smoker", 0.2f), Map.entry("minecraft:ice", -0.04f), Map.entry("minecraft:packed_ice", -0.06f),
+                Map.entry("minecraft:blue_ice", -0.09f), Map.entry("minecraft:snow_block", -0.03f), Map.entry("minecraft:powder_snow", -0.06f)));
+
+        public String _shelterReadme = "Multipliers on how fast you heat up or cool down. Lower = gentler. Sheltered = no sky above you.";
+        public float shelterFactor = 0.6f, ownLandFactor = 0.75f;
+        public float steelHeatFactor = 0.75f, beastColdFactor = 0.75f, werewolfColdFactor = 0.7f, vampireColdFactor = 0.6f;
+        public float leatherWarmthPerPiece = 1f;
+
+        public String _effectsReadme = "At +/-50 you start to suffer (thirst or hunger drain), at +/-75 you slow down, at +/-100 you take 1 damage every damageEverySeconds.";
+        public int damageEverySeconds = 3;
+
+        public String _thirstReadme = "Seconds to lose 1 thirst point when resting. Sprinting, fighting, heat and sickness drain it faster. At noSprintAt or below you can't sprint; at 0 you take damage like starving.";
+        public float thirstSecondsPerPoint = 40f, sprintThirst = 0.06f, hotThirstMultiplier = 2f, sicknessThirst = 0.08f, attackThirst = 0.05f;
+        public int noSprintAt = 6;
+        public List<String> noThirstRaces = List.of("vampire");
+
+        public String _drinkReadme = "Thirst from drinks. Water bottles and sips from rivers can make you sick (dirtyChancePercent) unless purified (cook a water bottle) "
+                + "or it's rain. drinks: item id -> \"thirst\" or \"thirst,warm\" / \"thirst,cool\". Items not listed get a guess from their name (juice, tea, soup...).";
+        public int waterBottleThirst = 3, purifiedThirst = 6, sourceSipThirst = 1, dirtyChancePercent = 50, sicknessSeconds = 30;
+        public int drinkEffectSeconds = 120;
+        public float drinkWarmth = 0.35f;
+        public Map<String, String> drinks = new LinkedHashMap<>(Map.ofEntries(
+                Map.entry("minecraft:milk_bucket", "5"), Map.entry("minecraft:honey_bottle", "2"), Map.entry("minecraft:melon_slice", "2,cool"),
+                Map.entry("minecraft:sweet_berries", "1"), Map.entry("minecraft:glow_berries", "1"), Map.entry("minecraft:apple", "1"),
+                Map.entry("minecraft:mushroom_stew", "4,warm"), Map.entry("minecraft:rabbit_stew", "4,warm"), Map.entry("minecraft:beetroot_soup", "4,warm"),
+                Map.entry("minecraft:suspicious_stew", "4,warm")));
+    }
+
+    private static Settings settings = new Settings();
+    private static Map<Block, Float> sources = new HashMap<>();
+
+    public static Settings get() { return settings; }
+    public static Map<Block, Float> sources() { return sources; }
+
+    private static Path file() { return FMLPaths.CONFIGDIR.get().resolve("owa_hot_frost.json"); }
+
+    public static void load() {
+        Path f = file();
+        try {
+            if (Files.exists(f)) {
+                Settings s = GSON.fromJson(Files.readString(f, StandardCharsets.UTF_8), Settings.class);
+                if (s != null) settings = s;
+            }
+            Files.createDirectories(f.getParent());
+            Files.writeString(f, GSON.toJson(settings), StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            HotFrost.LOG.error("Couldn't read survival.json; using defaults", e);
+            settings = new Settings();
+        }
+        sources = new HashMap<>();
+    }
+
+    /** Resolves block ids once the registries exist. */
+    public static void resolveBlocks() {
+        Map<Block, Float> m = new HashMap<>();
+        if (settings.heatSources != null) settings.heatSources.forEach((id, v) -> {
+            Block b = BuiltInRegistries.BLOCK.get(ResourceLocation.tryParse(id));
+            if (b != null && b != Blocks.AIR) m.put(b, v);
+        });
+        sources = m;
+    }
+
+    private SurvivalConfig() {}
+}

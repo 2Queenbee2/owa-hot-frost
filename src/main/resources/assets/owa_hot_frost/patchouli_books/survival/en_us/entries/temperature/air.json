@@ -1,0 +1,16 @@
+{
+  "name": "What Changes the Air",
+  "icon": "minecraft:snowball",
+  "category": "owa_hot_frost:temperature",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(li)The $(l)biome$(): snow is cold, deserts and the Nether are hot$(li)$(l)Night$() is colder$(li)$(l)Rain$() and snow storms cool you$(li)$(l)Water$() cools you$(li)$(l)Mountains$() get colder the higher you go$(li)$(l)Caves$() stay mild"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Blocks near you change the air too: $(l)campfires, fire, lava, torches, lanterns, magma$() and lit $(l)furnaces$() warm it; $(l)ice and snow$() cool it. The closer, the stronger."
+    }
+  ]
+}
