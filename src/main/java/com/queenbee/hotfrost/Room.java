@@ -53,9 +53,10 @@ public final class Room {
         }
         if (!opening) return 0;
         for (BlockPos in : inside) { int k = light(lvl.getBlockState(in), c); if (k > 0) warm++; else if (k < 0) cool++; }
-        // small huts need few lights, big rooms more: 1 per roomAirPerLight air blocks, between roomLightsMin and roomLightsNeeded
-        int need = Math.max(Math.max(1, c.roomLightsMin), Math.min(Math.max(1, c.roomLightsNeeded),
-                (int) Math.ceil(inside.size() / (double) Math.max(1, c.roomAirPerLight))));
+        // 1 light per roomFloorPerLight floor blocks (3x3 = 9 by default)
+        Set<Long> floor = new HashSet<>();
+        for (BlockPos in : inside) floor.add(((long) in.getX() << 32) ^ (in.getZ() & 0xffffffffL));
+        int need = Math.max(1, (int) Math.ceil(floor.size() / (double) Math.max(1, c.roomFloorPerLight)));
         lastNeed = need; lastWarm = warm; lastCool = cool;
         return 1 | (warm >= need ? 2 : 0) | (cool >= need ? 4 : 0);
     }

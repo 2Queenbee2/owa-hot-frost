@@ -15,7 +15,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "A small hut needs $(l)2 lights$(); bigger rooms need more (up to 8). Step inside and you'll see $(l)This room is warm$(), or how many more lights it needs.$(br2)Keep a room under about $(l)400 blocks$() of air. Open doors are fine; a hole in a wall or the roof breaks it."
+      "text": "You need $(l)1 light for every 3x3$() of floor: a 3x3 hut needs 1, a 6x6 room needs 4. Step inside and you'll see $(l)This room is warm$(), or how many more lights it needs.$(br2)Keep a room under about $(l)400 blocks$() of air. Open doors are fine; a hole in a wall or the roof breaks it."
     },
     {
       "type": "patchouli:text",
