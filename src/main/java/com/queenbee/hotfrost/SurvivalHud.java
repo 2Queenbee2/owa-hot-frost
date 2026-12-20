@@ -31,6 +31,38 @@ public final class SurvivalHud {
     private static final ResourceLocation HEAT = ResourceLocation.fromNamespaceAndPath(HotFrost.MODID, "textures/gui/heat_overlay.png");
     private static final ResourceLocation DANGER = ResourceLocation.fromNamespaceAndPath(HotFrost.MODID, "textures/gui/danger_overlay.png");
 
+    /** Little embers drifting up the glowing edges: more and brighter the hotter it gets. */
+    private static void embers(GuiGraphics g, float danger) {
+        int w = g.guiWidth(), h = g.guiHeight();
+        int count = 18 + (int) (32 * danger);
+        double time = (System.currentTimeMillis() % 1_000_000L) / 1000.0;
+        int band = Math.max(12, w / 7);
+        for (int i = 0; i < count; i++) {
+            long seed = i * 2654435761L;
+            double r1 = ((seed >>> 8) & 1023) / 1023.0, r2 = ((seed >>> 18) & 1023) / 1023.0, r3 = ((seed >>> 28) & 1023) / 1023.0;
+            double speed = 18 + 30 * r2;                                   // pixels a second
+            double travel = (time * speed + r3 * (h + 40)) % (h + 40);
+            int y = (int) (h + 10 - travel);
+            boolean bottom = i % 4 == 3;                                   // a few rise from the bottom edge
+            int x;
+            if (bottom) {
+                x = (int) (r1 * w);
+                if (travel > h * 0.35) continue;                           // bottom ones fade out low
+            } else {
+                double off = r1 * band;
+                x = (int) (i % 2 == 0 ? off : w - 1 - off);
+            }
+            x += (int) (Math.sin(time * (1.5 + r2) + i) * 3);
+            float life = (float) (travel / (bottom ? h * 0.35 : h));       // 0 just born, 1 gone
+            int alpha = (int) (255 * Math.max(0, 1 - life) * (0.55f + 0.45f * danger));
+            if (alpha <= 8) continue;
+            int col = r2 > 0.5 ? 0xFFD060 : 0xFF8A30;
+            int size = r3 > 0.7 ? 2 : 1;
+            g.fill(x, y, x + size, y + size, (alpha << 24) | col);
+            if (size == 2) g.fill(x, y + 2, x + 1, y + 4, ((alpha / 3) << 24) | col);   // a faint trail
+        }
+    }
+
     /** A quick rise and fall centred on c (for the heartbeat). */
     private static float bump(float x, float c) { float d = Math.abs(x - c) / 0.12f; return d >= 1 ? 0 : 1 - d * d; }
 
@@ -59,6 +91,8 @@ public final class SurvivalHud {
             float pulse = Math.max(bump(beat, 0.05f), 0.7f * bump(beat, 0.28f));
             g.setColor(1f, 1f, 1f, (0.35f + 0.65f * danger) * (0.35f + 0.65f * pulse));
             g.blit(DANGER, 0, 0, -90, 0f, 0f, g.guiWidth(), g.guiHeight(), g.guiWidth(), g.guiHeight());
+            g.setColor(1f, 1f, 1f, 1f);
+            embers(g, danger);
         }
         g.setColor(1f, 1f, 1f, 1f);
     }
