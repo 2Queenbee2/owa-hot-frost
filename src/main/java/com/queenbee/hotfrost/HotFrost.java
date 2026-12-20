@@ -30,6 +30,7 @@ public class HotFrost {
         if (FMLEnvironment.dist.isClient()) {
             NeoForge.EVENT_BUS.register(SurvivalHud.class);
             modBus.addListener(SurvivalHud::layers);
+            modBus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent e) -> e.register(Survival.SEWING_MENU.get(), SewingScreen::new));
         }
     }
 }

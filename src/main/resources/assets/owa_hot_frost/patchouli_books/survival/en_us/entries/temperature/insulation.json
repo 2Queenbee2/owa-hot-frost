@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Sew materials onto armor at a $(l)Sewing Table$(): hold the armor in your $(l)main hand$() and the material in your $(l)off hand$(), then use the table.$(br2)$(l)Warmth$() keeps out the cold; $(l)cooling$() keeps out the heat."
+      "text": "Sew materials onto armor at a $(l)Sewing Table$(). Open it, put the armor in the first slot and a material in the second, then take the finished armor from the right.$(br2)$(l)Warmth$() keeps out the cold; $(l)cooling$() keeps out the heat."
     },
     {
       "type": "patchouli:text",
@@ -14,7 +14,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Room: helmet 2, chestplate 3, leggings 3, boots 2. Leather armor is already a little warm.$(br2)Each point keeps out 5% (up to 85%). The armor's tooltip shows its totals.$(br2)$(l)Shears$() in your off hand unpick everything and give the materials back."
+      "text": "Room: helmet 2, chestplate 3, leggings 3, boots 2. Leather armor is already a little warm.$(br2)Each point keeps out 5% (up to 85%). The table and the armor's tooltip show its totals.$(br2)$(l)Unpick$() takes everything off and gives the materials back."
     },
     {
       "type": "patchouli:text",

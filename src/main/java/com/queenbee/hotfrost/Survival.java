@@ -40,6 +40,10 @@ public final class Survival {
                     .mapColor(net.minecraft.world.level.material.MapColor.WOOD).strength(2.5f).sound(net.minecraft.world.level.block.SoundType.WOOD)));
     public static final DeferredItem<net.minecraft.world.item.BlockItem> SEWING_TABLE_ITEM = ITEMS.registerSimpleBlockItem("sewing_table", SEWING_TABLE);
 
+    public static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, HotFrost.MODID);
+    public static final DeferredHolder<net.minecraft.world.inventory.MenuType<?>, net.minecraft.world.inventory.MenuType<SewingMenu>> SEWING_MENU =
+            MENUS.register("sewing_table", () -> new net.minecraft.world.inventory.MenuType<>(SewingMenu::new, net.minecraft.world.flag.FeatureFlags.DEFAULT_FLAGS));
+
     public static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, HotFrost.MODID);
     static final class Plain extends MobEffect { Plain(MobEffectCategory c, int color) { super(c, color); } }
     public static final DeferredHolder<MobEffect, MobEffect> SICK = EFFECTS.register("thirst_sickness", () -> new Plain(MobEffectCategory.HARMFUL, 0x7A8F2B));
@@ -50,6 +54,7 @@ public final class Survival {
         ATTACH.register(modBus);
         COMPONENTS.register(modBus);
         BLOCKS.register(modBus);
+        MENUS.register(modBus);
         ITEMS.register(modBus);
         EFFECTS.register(modBus);
         modBus.addListener(Survival::tabs);
