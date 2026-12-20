@@ -57,7 +57,7 @@ public final class SurvivalHud {
         }
         if (SurvivalClientState.tempOn()) {
             int y = h - mc.gui.leftHeight;
-            thermometer(g, w / 2 - 91, y, 9, 50);
+            thermometer(g, w / 2 - 91, y, 9, 50, 4);
             mc.gui.leftHeight += 10;
         }
     }
@@ -65,8 +65,8 @@ public final class SurvivalHud {
     /** Faction hotbar: drawn in the frame's texture space (660 x 188 frame, drawn at half size by default). */
     static void inFrame(GuiGraphics g, float foodRight, float foodTop, float heartLeft, float heartTop) {
         if (!show()) return;
-        if (SurvivalClientState.thirstOn()) drops(g, (int) (foodRight - 20), (int) (foodTop - 20), 18, 15);
-        if (SurvivalClientState.tempOn()) thermometer(g, (int) heartLeft, (int) (heartTop - 20), 18, 96);
+        if (SurvivalClientState.thirstOn()) drops(g, (int) (foodRight - 20), (int) (foodTop - 25), 18, 15);
+        if (SurvivalClientState.tempOn()) thermometer(g, (int) heartLeft - 6, (int) (heartTop - 26), 18, 104, 9);
     }
 
     /** 10 drops, filling from the right like hunger. x = the rightmost drop. */
@@ -82,10 +82,10 @@ public final class SurvivalHud {
     }
 
     /** An icon (cold / comfortable / hot) and a bar from blue to red with a marker at your body temperature. */
-    private static void thermometer(GuiGraphics g, int x, int y, int size, int barW) {
+    private static void thermometer(GuiGraphics g, int x, int y, int size, int barW, int bh) {
         float t = SurvivalClientState.temp;
         icon(g, t <= -50 ? 5 : t >= 50 ? 7 : 6, x, y, size);
-        int bx = x + size + 2, bh = Math.max(3, size / 3), by = y + (size - bh) / 2;
+        int bx = x + size + 3, by = y + (size - bh) / 2;
         g.fill(bx - 1, by - 1, bx + barW + 1, by + bh + 1, 0xFF1A1410);
         for (int i = 0; i < barW; i++) {
             float f = i / (float) (barW - 1);          // 0 = freezing, 1 = burning
