@@ -29,6 +29,11 @@ public final class SurvivalHud {
     private static final int TEX_W = 72, TEX_H = 9;
 
     private static final ResourceLocation HEAT = ResourceLocation.fromNamespaceAndPath(HotFrost.MODID, "textures/gui/heat_overlay.png");
+    private static final ResourceLocation DANGER = ResourceLocation.fromNamespaceAndPath(HotFrost.MODID, "textures/gui/danger_overlay.png");
+
+    /** A quick rise and fall centred on c (for the heartbeat). */
+    private static float bump(float x, float c) { float d = Math.abs(x - c) / 0.12f; return d >= 1 ? 0 : 1 - d * d; }
+
     private static final ResourceLocation HEAT_LAYER = ResourceLocation.fromNamespaceAndPath(HotFrost.MODID, "heat_overlay");
 
     public static void layers(RegisterGuiLayersEvent e) {
@@ -47,6 +52,14 @@ public final class SurvivalHud {
         com.mojang.blaze3d.systems.RenderSystem.enableBlend();
         g.setColor(1f, 1f, 1f, (0.3f + 0.7f * strength) * flicker);
         g.blit(HEAT, 0, 0, -90, 0f, 0f, g.guiWidth(), g.guiHeight(), g.guiWidth(), g.guiHeight());
+        // too hot: a red danger edge that beats like a heart, fading in from 85
+        if (t >= 85) {
+            float danger = Mth.clamp((t - 85f) / 15f, 0f, 1f);
+            float beat = (System.currentTimeMillis() % 1000L) / 1000f;   // one beat a second: lub-dub
+            float pulse = Math.max(bump(beat, 0.05f), 0.7f * bump(beat, 0.28f));
+            g.setColor(1f, 1f, 1f, (0.35f + 0.65f * danger) * (0.35f + 0.65f * pulse));
+            g.blit(DANGER, 0, 0, -90, 0f, 0f, g.guiWidth(), g.guiHeight(), g.guiWidth(), g.guiHeight());
+        }
         g.setColor(1f, 1f, 1f, 1f);
     }
 
