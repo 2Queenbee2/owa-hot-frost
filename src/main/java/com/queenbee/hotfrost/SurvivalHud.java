@@ -65,8 +65,10 @@ public final class SurvivalHud {
     /** Faction hotbar: drawn in the frame's texture space (660 x 188 frame, drawn at half size by default). */
     static void inFrame(GuiGraphics g, float foodRight, float foodTop, float heartLeft, float heartTop) {
         if (!show()) return;
-        if (SurvivalClientState.thirstOn()) drops(g, (int) (foodRight - 20), (int) (foodTop - 25), 18, 15);
-        if (SurvivalClientState.tempOn()) thermometer(g, (int) heartLeft - 6, (int) (heartTop - 26), 18, 104, 9);
+        // water: the empty row under the food pill (same row as the hearts and armor)
+        if (SurvivalClientState.thirstOn()) drops(g, (int) (foodRight - 20), 72, 17, 15);
+        // a small thermometer at the top centre of the frame (660 wide)
+        if (SurvivalClientState.tempOn()) thermometer(g, 330 - 33, 6, 14, 48, 6);
     }
 
     /** 10 drops, filling from the right like hunger. x = the rightmost drop. */
