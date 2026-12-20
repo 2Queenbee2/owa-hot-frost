@@ -48,7 +48,7 @@ public final class SurvivalConfig {
         public String _sourcesReadme = "Blocks near you (within sourceRadius) warm (+) or cool (-) the air, fading with distance. Furnaces and campfires only count while lit.";
         public int sourceRadius = 4;
         public float waterBlockCooling = -0.015f, waterCoolingCap = -0.25f;
-        public int configVersion = 2;
+        public int configVersion = 0;   // set by load(); older files (0) get updated
         public Map<String, Float> heatSources = new LinkedHashMap<>(Map.ofEntries(
                 Map.entry("minecraft:lava", 0.6f), Map.entry("minecraft:fire", 0.4f), Map.entry("minecraft:soul_fire", -0.25f),
                 Map.entry("minecraft:campfire", 0.5f), Map.entry("minecraft:soul_campfire", -0.35f),
@@ -117,6 +117,7 @@ public final class SurvivalConfig {
                     settings.configVersion = 2;
                 }
             }
+            settings.configVersion = 2;
             Files.createDirectories(f.getParent());
             Files.writeString(f, GSON.toJson(settings), StandardCharsets.UTF_8);
         } catch (Exception e) {
