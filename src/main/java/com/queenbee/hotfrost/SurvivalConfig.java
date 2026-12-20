@@ -125,7 +125,11 @@ public final class SurvivalConfig {
         Path f = file();
         try {
             if (Files.exists(f)) {
-                Settings s = GSON.fromJson(Files.readString(f, StandardCharsets.UTF_8), Settings.class);
+                com.google.gson.JsonObject raw = com.google.gson.JsonParser.parseString(Files.readString(f, StandardCharsets.UTF_8)).getAsJsonObject();
+                // before configVersion 6 the room lights were plain lists; drop them so the new area map loads
+                for (String k : new String[]{"roomWarmLights", "roomCoolLights"})
+                    if (raw.has(k) && !raw.get(k).isJsonObject()) raw.remove(k);
+                Settings s = GSON.fromJson(raw, Settings.class);
                 if (s != null) settings = s;
                 if (settings.configVersion < 2) {   // soul fire, torches and lanterns are cold now; snow layers count
                     Settings d = new Settings();
@@ -144,7 +148,7 @@ public final class SurvivalConfig {
             Files.createDirectories(f.getParent());
             Files.writeString(f, GSON.toJson(settings), StandardCharsets.UTF_8);
         } catch (Exception e) {
-            HotFrost.LOG.error("Couldn't read survival.json; using defaults", e);
+            HotFrost.LOG.error("Couldn't read config/owa_hot_frost.json (fix the file or delete it to get a fresh one); using defaults for now", e);
             settings = new Settings();
         }
         sources = new HashMap<>();

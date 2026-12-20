@@ -27,7 +27,6 @@ public final class Links {
         if (tried) return;
         tried = true;
         try { factionOf = Class.forName("com.queenbee.originsfactions.Factions").getMethod("of", ServerPlayer.class); } catch (Throwable ignored) {}
-        try { hudFrame = Class.forName("com.queenbee.originsfactions.FactionHud").getMethod("frame", int.class, int.class); } catch (Throwable ignored) {}
         try {
             Class<?> api = Class.forName("de.teamlapen.vampirism.api.VampirismAPI");
             handlerOf = api.getMethod("factionPlayerHandler", Player.class);
@@ -87,8 +86,13 @@ public final class Links {
      * Where the faction hotbar sits this frame, or null when it isn't showing:
      * {x, y, scale, foodRight, foodTop, heartLeft, heartTop} (the last four in the frame's texture pixels).
      */
-    public static float[] hudFrame(int guiW, int guiH) {
-        init();
+    private static boolean triedHud;
+
+    public static float[] hudFrame(int guiW, int guiH) {   // client only: never load the hotbar class on a server
+        if (!triedHud) {
+            triedHud = true;
+            try { hudFrame = Class.forName("com.queenbee.originsfactions.FactionHud").getMethod("frame", int.class, int.class); } catch (Throwable ignored) {}
+        }
         if (hudFrame == null) return null;
         try { return (float[]) hudFrame.invoke(null, guiW, guiH); } catch (Throwable t) { return null; }
     }

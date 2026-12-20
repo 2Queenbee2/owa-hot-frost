@@ -156,7 +156,8 @@ public final class SurvivalTick {
 
     @SubscribeEvent
     public static void respawn(PlayerEvent.PlayerRespawnEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p) { Stats s = Survival.of(p); s.temp = 0; s.thirst = 20; s.exhaustion = 0; }
+        if (e.isEndConquered()) return;   // leaving the End through the exit portal isn't a death
+        if (e.getEntity() instanceof ServerPlayer p) { Stats s = Survival.of(p); s.temp = 0; s.thirst = 20; s.exhaustion = 0; s.wet = 0; s.lastBlood = -1; }
     }
 
     // ---------- drinking ----------
