@@ -36,16 +36,16 @@ public final class SurvivalHud {
         e.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS, HEAT_LAYER, SurvivalHud::heat);
     }
 
-    /** The heat version of the vanilla frost border: fades in from 60, strongest at 100, with a slow flicker. */
+    /** Heat haze: a soft orange glow from the edges, fading in from 60, strongest at 100, gently breathing. */
     private static void heat(GuiGraphics g, DeltaTracker dt) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || !SurvivalClientState.tempOn()) return;
         float t = SurvivalClientState.temp;
         if (t < 60 || mc.gameMode == null || !mc.gameMode.canHurtPlayer()) return;
         float strength = Mth.clamp((t - 60f) / 40f, 0f, 1f);
-        float flicker = 0.85f + 0.15f * Mth.sin((System.currentTimeMillis() % 100000L) / 1000f * 5.3f) * Mth.sin((System.currentTimeMillis() % 100000L) / 1000f * 2.1f);
+        float flicker = 0.88f + 0.12f * Mth.sin((System.currentTimeMillis() % 100000L) / 1000f * 1.6f);   // a slow breath
         com.mojang.blaze3d.systems.RenderSystem.enableBlend();
-        g.setColor(1f, 1f, 1f, (0.25f + 0.6f * strength) * flicker);
+        g.setColor(1f, 1f, 1f, (0.3f + 0.7f * strength) * flicker);
         g.blit(HEAT, 0, 0, -90, 0f, 0f, g.guiWidth(), g.guiHeight(), g.guiWidth(), g.guiHeight());
         g.setColor(1f, 1f, 1f, 1f);
     }
