@@ -29,6 +29,7 @@ public final class SurvivalHud {
     private static final int TEX_W = 72, TEX_H = 9;
 
     private static final ResourceLocation HEAT = ResourceLocation.fromNamespaceAndPath(HotFrost.MODID, "textures/gui/heat_overlay.png");
+    private static final ResourceLocation COLD = ResourceLocation.fromNamespaceAndPath(HotFrost.MODID, "textures/gui/cold_overlay.png");
     private static final ResourceLocation DANGER = ResourceLocation.fromNamespaceAndPath(HotFrost.MODID, "textures/gui/danger_overlay.png");
 
     /** Little embers drifting up the glowing edges: more and brighter the hotter it gets. */
@@ -78,7 +79,17 @@ public final class SurvivalHud {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || !SurvivalClientState.tempOn()) return;
         float t = SurvivalClientState.temp;
-        if (t < 60 || mc.gameMode == null || !mc.gameMode.canHurtPlayer()) return;
+        if (mc.gameMode == null || !mc.gameMode.canHurtPlayer()) return;
+        if (t <= -30) {   // cold: a soft blue glow from the edges, growing as you get colder (the frost border sits on top)
+            float cold = Mth.clamp((-t - 30f) / 70f, 0f, 1f);
+            float breath = 0.9f + 0.1f * Mth.sin((System.currentTimeMillis() % 100000L) / 1000f * 1.2f);
+            com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+            g.setColor(1f, 1f, 1f, (0.15f + 0.75f * cold) * breath);
+            g.blit(COLD, 0, 0, -90, 0f, 0f, g.guiWidth(), g.guiHeight(), g.guiWidth(), g.guiHeight());
+            g.setColor(1f, 1f, 1f, 1f);
+            return;
+        }
+        if (t < 60) return;
         float strength = Mth.clamp((t - 60f) / 40f, 0f, 1f);
         float flicker = 0.88f + 0.12f * Mth.sin((System.currentTimeMillis() % 100000L) / 1000f * 1.6f);   // a slow breath
         com.mojang.blaze3d.systems.RenderSystem.enableBlend();
