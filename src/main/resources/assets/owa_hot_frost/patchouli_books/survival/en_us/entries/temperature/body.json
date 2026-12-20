@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "Your body temperature runs from $(l)freezing$() to $(l)overheating$(). The middle is comfortable.$(br2)The $(l)thermometer$() on your hotbar shows it: blue is cold, red is hot, and the white mark is you."
+      "text": "Your body temperature runs from $(l)freezing$() to $(l)overheating$(). The middle is comfortable.$(br2)The $(l)temperature icon$() on your hotbar shows it: snowflakes when you're cold (bigger = colder), a green leaf when you're comfortable, flames when you're hot."
     },
     {
       "type": "patchouli:text",

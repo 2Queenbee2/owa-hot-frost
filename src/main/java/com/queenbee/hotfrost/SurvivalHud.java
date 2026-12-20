@@ -46,7 +46,7 @@ public final class SurvivalHud {
             pose.pushPose();
             pose.translate(f[0], f[1], 0);
             pose.scale(f[2], f[2], 1);
-            inFrame(g, f[3], f[4], f[5], f[6]);
+            inFrame(g, f[3], f[4], f[5], f[6], f.length > 7 && f[7] == 1);
             pose.popPose();
             return;
         }
@@ -57,18 +57,35 @@ public final class SurvivalHud {
         }
         if (SurvivalClientState.tempOn()) {
             int y = h - mc.gui.leftHeight;
-            thermometer(g, w / 2 - 91, y, 9, 50, 4);
+            tempIcon(g, w / 2 - 91, y - 1, 10);
             mc.gui.leftHeight += 10;
         }
     }
 
     /** Faction hotbar: drawn in the frame's texture space (660 x 188 frame, drawn at half size by default). */
-    static void inFrame(GuiGraphics g, float foodRight, float foodTop, float heartLeft, float heartTop) {
+    static void inFrame(GuiGraphics g, float foodRight, float foodTop, float heartLeft, float heartTop, boolean beast) {
         if (!show()) return;
-        // water: the empty row under the food pill (same row as the hearts and armor)
-        if (SurvivalClientState.thirstOn()) drops(g, (int) (foodRight - 20), 72, 17, 15);
-        // a small thermometer at the top centre of the frame (660 wide)
-        if (SurvivalClientState.tempOn()) thermometer(g, 330 - 33, 6, 14, 48, 6);
+        if (SurvivalClientState.thirstOn()) {
+            // a copy of the frame's own food pill (bark or iron) under it, then the drops on top
+            ResourceLocation frame = ResourceLocation.fromNamespaceAndPath("origins_factions", "textures/gui/hud/" + (beast ? "beast" : "steel") + "_frame.png");
+            g.blit(frame, 470, 64, 155, 27, 470, 32, 155, 34, 660, 188);
+            drops(g, (int) (foodRight - 20), 70, 15, 13);
+        }
+        // the temperature icon at the top centre: snowflakes when cold, a leaf when comfortable, flames when hot
+        if (SurvivalClientState.tempOn()) tempIcon(g, 330 - 15, 2, 30);
+    }
+
+    private static final ResourceLocation TEMP = ResourceLocation.fromNamespaceAndPath(HotFrost.MODID, "textures/gui/temp_icons.png");
+
+    /** 0 freezing, 1 cold, 2 chilly, 3 comfortable, 4 warm, 5 hot, 6 burning. */
+    static int tempStage(float t) {
+        if (t <= -75) return 0; if (t <= -50) return 1; if (t <= -20) return 2;
+        if (t < 20) return 3; if (t < 50) return 4; if (t < 75) return 5; return 6;
+    }
+
+    private static void tempIcon(GuiGraphics g, int x, int y, int size) {
+        int st = tempStage(SurvivalClientState.temp);
+        g.blit(TEMP, x, y, size, size, st * 16, 0, 16, 16, 112, 16);
     }
 
     /** 10 drops, filling from the right like hunger. x = the rightmost drop. */
