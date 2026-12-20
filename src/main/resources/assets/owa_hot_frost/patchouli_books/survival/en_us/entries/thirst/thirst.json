@@ -10,7 +10,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)Vampires$() don't get thirsty: their blood takes care of it."
+      "text": "$(l)Vampires$() thirst for $(l)blood$(), not water: their drops are red and drain more slowly. Water and other drinks do nothing for them. Biting and blood bottles (anything that fills the Vampirism blood bar) fill it."
     }
   ]
 }

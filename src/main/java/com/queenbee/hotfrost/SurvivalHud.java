@@ -25,8 +25,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class SurvivalHud {
     private static final ResourceLocation ICONS = ResourceLocation.fromNamespaceAndPath(HotFrost.MODID, "textures/gui/survival_icons.png");
     private static final ResourceLocation LAYER = ResourceLocation.fromNamespaceAndPath(HotFrost.MODID, "survival_hud");
-    // icon strip (9x9 each): 0 drop full, 1 drop half, 2 drop empty, 3 sick full, 4 sick half, 5 cold, 6 ok, 7 hot
-    private static final int TEX_W = 72, TEX_H = 9;
+    // icon strip (9x9 each): 0 drop full, 1 drop half, 2 drop empty, 3 sick full, 4 sick half, 5 cold, 6 ok, 7 hot, 8 blood full, 9 blood half
+    private static final int TEX_W = 90, TEX_H = 9;
 
     private static final ResourceLocation HEAT = ResourceLocation.fromNamespaceAndPath(HotFrost.MODID, "textures/gui/heat_overlay.png");
     private static final ResourceLocation COLD = ResourceLocation.fromNamespaceAndPath(HotFrost.MODID, "textures/gui/cold_overlay.png");
@@ -169,12 +169,12 @@ public final class SurvivalHud {
     /** 10 drops, filling from the right like hunger. x = the rightmost drop. */
     private static void drops(GuiGraphics g, int x, int y, int size, int step) {
         int t = SurvivalClientState.thirst;
-        boolean sick = SurvivalClientState.sick();
+        boolean sick = SurvivalClientState.sick(), blood = SurvivalClientState.blood();
         for (int i = 0; i < 10; i++) {
             int dx = x - i * step;
             icon(g, 2, dx, y, size);
-            if (i * 2 + 1 < t) icon(g, sick ? 3 : 0, dx, y, size);
-            else if (i * 2 + 1 == t) icon(g, sick ? 4 : 1, dx, y, size);
+            if (i * 2 + 1 < t) icon(g, blood ? 8 : sick ? 3 : 0, dx, y, size);
+            else if (i * 2 + 1 == t) icon(g, blood ? 9 : sick ? 4 : 1, dx, y, size);
         }
     }
 

@@ -33,6 +33,13 @@ public final class SurvivalTick {
 
     static boolean exempt(ServerPlayer p) { return p.isCreative() || p.isSpectator(); }
 
+    /** Vampires (by default): thirst is for blood, not water. */
+    static boolean bloodDrinker(ServerPlayer p) {
+        SurvivalConfig.Settings c = SurvivalConfig.get();
+        String race = Links.race(p);
+        return race != null && c.bloodThirstRaces != null && c.bloodThirstRaces.contains(race);
+    }
+
     static boolean thirstFor(ServerPlayer p) {
         SurvivalConfig.Settings c = SurvivalConfig.get();
         if (!c.thirst) return false;
@@ -110,7 +117,16 @@ public final class SurvivalTick {
             if (s.thirst < 20 && ++s.thirstTimer >= 6) { s.thirstTimer = 0; s.thirst++; }
             return;
         }
+        boolean blood = bloodDrinker(p);
+        if (blood) {   // blood refills it: follow Vampirism's blood bar going up
+            int lvl = Links.bloodLevel(p);
+            if (lvl >= 0) {
+                if (s.lastBlood >= 0 && lvl > s.lastBlood) s.thirst = Math.min(20, s.thirst + Math.round((lvl - s.lastBlood) * c.bloodToThirst));
+                s.lastBlood = lvl;
+            }
+        } else s.lastBlood = -1;
         float ex = 1f / Math.max(5f, c.thirstSecondsPerPoint);
+        if (blood) ex *= c.bloodThirstMultiplier;
         if (s.temp >= 50) ex *= c.hotThirstMultiplier;
         if (p.isSprinting()) ex += c.sprintThirst;
         if (p.hasEffect(Survival.SICK)) ex += c.sicknessThirst;
@@ -128,7 +144,7 @@ public final class SurvivalTick {
 
     static void send(ServerPlayer p, Stats s, boolean drinks) {
         SurvivalConfig.Settings c = SurvivalConfig.get();
-        int flags = (c.temperature ? 1 : 0) | (drinks ? 2 : 0) | (p.hasEffect(Survival.SICK) ? 4 : 0);
+        int flags = (c.temperature ? 1 : 0) | (drinks ? 2 : 0) | (p.hasEffect(Survival.SICK) ? 4 : 0) | (drinks && bloodDrinker(p) ? 8 : 0);
         if (p.connection != null && p.connection.hasChannel(SurvivalNet.Sync.TYPE))
             PacketDistributor.sendToPlayer(p, new SurvivalNet.Sync(s.temp, s.lastLevel, s.thirst, flags));
     }
@@ -171,6 +187,7 @@ public final class SurvivalTick {
         }
         if ("warm".equals(mode)) { p.removeEffect(Survival.COOLED); p.addEffect(new MobEffectInstance(Survival.WARMED, c.drinkEffectSeconds * 20, 0, false, false, true)); }
         if ("cool".equals(mode)) { p.removeEffect(Survival.WARMED); p.addEffect(new MobEffectInstance(Survival.COOLED, c.drinkEffectSeconds * 20, 0, false, false, true)); }
+        if (bloodDrinker(p)) gain = 0;   // water and ordinary drinks do nothing for a vampire's thirst
         if (gain > 0 && thirstFor(p)) {
             Stats s = Survival.of(p);
             s.thirst = Math.min(20, s.thirst + gain);
@@ -201,6 +218,7 @@ public final class SurvivalTick {
     /** Sneak + right-click water with an empty hand: a sip. Rain (open sky, raining) is clean; rivers may make you sick. */
     static void sip(ServerPlayer p) {
         if (!thirstFor(p) || exempt(p) || !p.getMainHandItem().isEmpty() || !p.isShiftKeyDown()) return;
+        if (bloodDrinker(p)) { p.displayClientMessage(net.minecraft.network.chat.Component.literal("Water does nothing for you. You thirst for blood.").withStyle(net.minecraft.ChatFormatting.DARK_RED), true); return; }
         Stats s = Survival.of(p);
         long now = p.level().getGameTime();
         if (now - s.lastSip < 15) return;

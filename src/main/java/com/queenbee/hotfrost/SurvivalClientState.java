@@ -12,6 +12,7 @@ public final class SurvivalClientState {
     public static boolean tempOn() { return known && (flags & 1) != 0; }
     public static boolean thirstOn() { return known && (flags & 2) != 0; }
     public static boolean sick() { return (flags & 4) != 0; }
+    public static boolean blood() { return (flags & 8) != 0; }
 
     private SurvivalClientState() {}
 }

@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(li)$(l)Steel$(): used to the forge, they heat up more slowly$(li)$(l)Beast$(): hardy folk, they cool down more slowly$(li)$(l)Werewolves$(): their fur keeps out the cold$(li)$(l)Vampires$(): the cold bothers them less, and they never get thirsty"
+      "text": "$(li)$(l)Steel$(): used to the forge, they heat up more slowly$(li)$(l)Beast$(): hardy folk, they cool down more slowly$(li)$(l)Werewolves$(): their fur keeps out the cold$(li)$(l)Vampires$(): the cold bothers them less, and they thirst for blood instead of water"
     }
   ]
 }

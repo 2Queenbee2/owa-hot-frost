@@ -81,7 +81,11 @@ public final class SurvivalConfig {
         public String _thirstReadme = "Seconds to lose 1 thirst point when resting. Sprinting, fighting, heat and sickness drain it faster. At noSprintAt or below you can't sprint; at 0 you take damage like starving.";
         public float thirstSecondsPerPoint = 40f, sprintThirst = 0.06f, hotThirstMultiplier = 2f, sicknessThirst = 0.08f, attackThirst = 0.05f;
         public int noSprintAt = 6;
-        public List<String> noThirstRaces = List.of("vampire");
+        public List<String> noThirstRaces = new java.util.ArrayList<>();
+        public String _bloodReadme = "Races in bloodThirstRaces drink blood instead of water: their thirst drains at bloodThirstMultiplier and only refills "
+                + "when their Vampirism blood bar goes up (biting, blood bottles), bloodToThirst thirst per point of blood. Water and other drinks don't help them.";
+        public List<String> bloodThirstRaces = new java.util.ArrayList<>(List.of("vampire"));
+        public float bloodThirstMultiplier = 0.5f, bloodToThirst = 1f;
 
         public String _drinkReadme = "Thirst from drinks. Water bottles and sips from rivers can make you sick (dirtyChancePercent) unless purified (cook a water bottle) "
                 + "or it's rain. drinks: item id -> \"thirst\" or \"thirst,warm\" / \"thirst,cool\". Items not listed get a guess from their name (juice, tea, soup...).";
@@ -116,8 +120,12 @@ public final class SurvivalConfig {
                     if (settings.heldItems != null) for (String k : new String[]{"minecraft:soul_torch", "minecraft:soul_lantern"}) settings.heldItems.put(k, d.heldItems.get(k));
                     settings.configVersion = 2;
                 }
+                if (settings.configVersion < 3) {   // vampires now drink blood instead of having no thirst
+                    if (settings.noThirstRaces != null) { settings.noThirstRaces = new java.util.ArrayList<>(settings.noThirstRaces); settings.noThirstRaces.remove("vampire"); }
+                    if (settings.bloodThirstRaces == null) settings.bloodThirstRaces = new java.util.ArrayList<>(List.of("vampire"));
+                }
             }
-            settings.configVersion = 2;
+            settings.configVersion = 3;
             Files.createDirectories(f.getParent());
             Files.writeString(f, GSON.toJson(settings), StandardCharsets.UTF_8);
         } catch (Exception e) {

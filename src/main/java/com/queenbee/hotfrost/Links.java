@@ -21,6 +21,7 @@ public final class Links {
     private static Method factionOf, hudFrame;
     private static Method handlerOf, currentFaction, factionId;
     private static Method kingdomOf, landKingdom;
+    private static Method vampGet, bloodLevel;
 
     private static void init() {
         if (tried) return;
@@ -32,6 +33,11 @@ public final class Links {
             handlerOf = api.getMethod("factionPlayerHandler", Player.class);
             currentFaction = Class.forName("de.teamlapen.vampirism.api.entity.factions.IFactionPlayerHandler").getMethod("getCurrentFaction");
             factionId = Class.forName("de.teamlapen.vampirism.api.entity.factions.IFaction").getMethod("getID");
+        } catch (Throwable ignored) {}
+        try {
+            Class<?> vp = Class.forName("de.teamlapen.vampirism.entity.player.vampire.VampirePlayer");
+            vampGet = vp.getMethod("get", Player.class);
+            bloodLevel = vp.getMethod("getBloodLevel");
         } catch (Throwable ignored) {}
         try { kingdomOf = Class.forName("com.queenbee.owakingdoms.KingdomsBridge").getMethod("of", UUID.class); } catch (Throwable ignored) {}
         try { landKingdom = Class.forName("com.queenbee.owakingdoms.land.Land").getMethod("landKingdom", Entity.class); } catch (Throwable ignored) {}
@@ -55,6 +61,13 @@ public final class Links {
             ResourceLocation id = (ResourceLocation) factionId.invoke(f);
             return id == null ? null : id.getPath();
         } catch (Throwable t) { return null; }
+    }
+
+    /** A vampire's Vampirism blood level (0-20), or -1 if unknown. */
+    public static int bloodLevel(Player p) {
+        init();
+        if (vampGet == null) return -1;
+        try { Object v = vampGet.invoke(null, p); return v == null ? -1 : (int) bloodLevel.invoke(v); } catch (Throwable t) { return -1; }
     }
 
     /** True when the player stands on their own kingdom's land. */
