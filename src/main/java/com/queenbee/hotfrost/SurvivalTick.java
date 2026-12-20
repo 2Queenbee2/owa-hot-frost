@@ -187,7 +187,10 @@ public final class SurvivalTick {
         }
         if ("warm".equals(mode)) { p.removeEffect(Survival.COOLED); p.addEffect(new MobEffectInstance(Survival.WARMED, c.drinkEffectSeconds * 20, 0, false, false, true)); }
         if ("cool".equals(mode)) { p.removeEffect(Survival.WARMED); p.addEffect(new MobEffectInstance(Survival.COOLED, c.drinkEffectSeconds * 20, 0, false, false, true)); }
-        if (bloodDrinker(p)) gain = 0;   // water and ordinary drinks do nothing for a vampire's thirst
+        if (bloodDrinker(p)) {   // water and ordinary drinks do nothing for a vampire; blood bottles (any mod) are a proper drink
+            String id = BuiltInRegistries.ITEM.getKey(st.getItem()).getPath();
+            gain = id.contains("blood") ? c.bloodBottleThirst : 0;
+        }
         if (gain > 0 && thirstFor(p)) {
             Stats s = Survival.of(p);
             s.thirst = Math.min(20, s.thirst + gain);

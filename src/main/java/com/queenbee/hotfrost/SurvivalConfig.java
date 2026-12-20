@@ -93,9 +93,10 @@ public final class SurvivalConfig {
         public int noSprintAt = 6;
         public List<String> noThirstRaces = new java.util.ArrayList<>();
         public String _bloodReadme = "Races in bloodThirstRaces drink blood instead of water: their thirst drains at bloodThirstMultiplier and only refills "
-                + "when their Vampirism blood bar goes up (biting, blood bottles), bloodToThirst thirst per point of blood. Water and other drinks don't help them.";
+                + "when their Vampirism blood bar goes up (biting), bloodToThirst thirst per point of blood, or bloodBottleThirst for drinking any blood bottle. Water and other drinks don't help them.";
         public List<String> bloodThirstRaces = new java.util.ArrayList<>(List.of("vampire"));
         public float bloodThirstMultiplier = 0.5f, bloodToThirst = 1f;
+        public int bloodBottleThirst = 6;   // thirst a vampire gets from drinking any blood bottle (Vampirism, Butchery...), on top of the blood bar
 
         public String _drinkReadme = "Thirst from drinks. Water bottles and sips from rivers can make you sick (dirtyChancePercent) unless purified (cook a water bottle) "
                 + "or it's rain. drinks: item id -> \"thirst\" or \"thirst,warm\" / \"thirst,cool\". Items not listed get a guess from their name (juice, tea, soup...).";
