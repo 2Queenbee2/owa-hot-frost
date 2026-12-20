@@ -10,6 +10,15 @@
     },
     {
       "type": "patchouli:text",
+      "title": "Warm Rooms",
+      "text": "Build a $(l)room$(): walls, a roof and a floor all round, with at least one $(l)door$() or $(l)window$().$(br2)Put $(l)4 lanterns or torches$() in it (or a lit campfire or furnace) and it stays $(l)warm$() whatever the weather.$(br2)Use $(l)4 soul lanterns or soul torches$() instead to keep it $(l)cool$()."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "You'll see $(l)This room is warm$() (or cool) when you step inside.$(br2)Big halls don't count: keep a room to about $(l)400 blocks$() of air (roughly 10 x 10 x 4).$(br2)Open doors are fine. A hole in a wall or the roof breaks it."
+    },
+    {
+      "type": "patchouli:text",
       "text": "$(l)Hot drinks and soups$() give $(l)Warm Belly$(): the air feels warmer for 2 minutes.$(br2)$(l)Juices, melon$() and $(l)purified water$() give $(l)Cooled Down$(): the air feels cooler for 2 minutes."
     }
   ]

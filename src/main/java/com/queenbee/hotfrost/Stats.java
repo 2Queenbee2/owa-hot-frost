@@ -14,7 +14,8 @@ public final class Stats {
     public float lastLevel;     // last air temperature (for the HUD)
     public long lastSip;
     public int wet;
-    public int lastBlood = -1;  // vampires: last seen Vampirism blood level             // seconds left of being wet (after water or rain)
+    public int lastBlood = -1;
+    public transient int room;   // last room flags, for the "this room is warm" message  // vampires: last seen Vampirism blood level             // seconds left of being wet (after water or rain)
 
     public static final class Serializer implements IAttachmentSerializer<CompoundTag, Stats> {
         @Override

@@ -61,6 +61,16 @@ public final class SurvivalConfig {
 
         public String _shelterReadme = "Multipliers on how fast you heat up or cool down. Lower = gentler. Sheltered = no sky above you.";
         public float shelterFactor = 0.6f, ownLandFactor = 0.75f;
+        public String _roomReadme = "A room = walls, a roof and a floor all round, with at least one door, trapdoor, gate, glass or pane. "
+                + "With roomLightsNeeded of roomWarmLights in it (placed on walls/ceiling/floor) the air is at least roomWarmAir; "
+                + "with that many roomCoolLights it is at most roomCoolAir. Rooms bigger than roomMaxSize air blocks don't count.";
+        public boolean rooms = true;
+        public int roomLightsNeeded = 4, roomMaxSize = 400;
+        public float roomWarmAir = 0.7f, roomCoolAir = 0.9f;
+        public List<String> roomWarmLights = new java.util.ArrayList<>(List.of("minecraft:lantern", "minecraft:torch", "minecraft:wall_torch",
+                "minecraft:campfire", "minecraft:fire", "minecraft:furnace", "minecraft:smoker", "minecraft:blast_furnace"));
+        public List<String> roomCoolLights = new java.util.ArrayList<>(List.of("minecraft:soul_lantern", "minecraft:soul_torch",
+                "minecraft:soul_wall_torch", "minecraft:soul_campfire", "minecraft:soul_fire"));
         public float steelHeatFactor = 0.75f, beastColdFactor = 0.75f, werewolfColdFactor = 0.7f, vampireColdFactor = 0.6f;
         public float leatherWarmthPerPiece = 1f;
 

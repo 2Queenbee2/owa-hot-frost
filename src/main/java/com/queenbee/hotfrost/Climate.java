@@ -48,7 +48,17 @@ public final class Climate {
         else if (feet.is(net.minecraft.world.level.block.Blocks.SNOW)) t -= c.snowCooling;
         if (p.isOnFire()) t += c.onFireHeat;
         t += held(p, c);
-        return t + sources(lvl, pos, c);
+        t += sources(lvl, pos, c);
+        int room = Room.check(lvl, pos, c);
+        if ((room & 2) != 0) t = Math.max(t, c.roomWarmAir);
+        if ((room & 4) != 0) t = Math.min(t, c.roomCoolAir);
+        if (st != null && room != st.room) {
+            String msg = (room & 6) == 6 ? "This room is comfortable." : (room & 2) != 0 ? "This room is warm." : (room & 4) != 0 ? "This room is cool." : null;
+            if (msg != null) p.displayClientMessage(net.minecraft.network.chat.Component.literal(msg).withStyle(
+                    (room & 4) != 0 && (room & 2) == 0 ? net.minecraft.ChatFormatting.AQUA : net.minecraft.ChatFormatting.GOLD), true);
+            st.room = room;
+        }
+        return t;
     }
 
     /** Warm or cold things in either hand. */
