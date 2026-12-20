@@ -28,7 +28,27 @@ public final class SurvivalHud {
     // icon strip (9x9 each): 0 drop full, 1 drop half, 2 drop empty, 3 sick full, 4 sick half, 5 cold, 6 ok, 7 hot
     private static final int TEX_W = 72, TEX_H = 9;
 
-    public static void layers(RegisterGuiLayersEvent e) { e.registerAbove(VanillaGuiLayers.FOOD_LEVEL, LAYER, SurvivalHud::vanilla); }
+    private static final ResourceLocation HEAT = ResourceLocation.fromNamespaceAndPath(HotFrost.MODID, "textures/gui/heat_overlay.png");
+    private static final ResourceLocation HEAT_LAYER = ResourceLocation.fromNamespaceAndPath(HotFrost.MODID, "heat_overlay");
+
+    public static void layers(RegisterGuiLayersEvent e) {
+        e.registerAbove(VanillaGuiLayers.FOOD_LEVEL, LAYER, SurvivalHud::vanilla);
+        e.registerAbove(VanillaGuiLayers.CAMERA_OVERLAYS, HEAT_LAYER, SurvivalHud::heat);
+    }
+
+    /** The heat version of the vanilla frost border: fades in from 60, strongest at 100, with a slow flicker. */
+    private static void heat(GuiGraphics g, DeltaTracker dt) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || !SurvivalClientState.tempOn()) return;
+        float t = SurvivalClientState.temp;
+        if (t < 60 || mc.gameMode == null || !mc.gameMode.canHurtPlayer()) return;
+        float strength = Mth.clamp((t - 60f) / 40f, 0f, 1f);
+        float flicker = 0.85f + 0.15f * Mth.sin((System.currentTimeMillis() % 100000L) / 1000f * 5.3f) * Mth.sin((System.currentTimeMillis() % 100000L) / 1000f * 2.1f);
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        g.setColor(1f, 1f, 1f, (0.25f + 0.6f * strength) * flicker);
+        g.blit(HEAT, 0, 0, -90, 0f, 0f, g.guiWidth(), g.guiHeight(), g.guiWidth(), g.guiHeight());
+        g.setColor(1f, 1f, 1f, 1f);
+    }
 
     private static boolean show() {
         Minecraft mc = Minecraft.getInstance();
