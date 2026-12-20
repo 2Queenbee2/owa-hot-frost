@@ -18,6 +18,10 @@ public final class Climate {
         BlockPos pos = p.blockPosition();
         Biome biome = lvl.getBiome(pos).value();
         float t = biome.getBaseTemperature();
+        if (c.dimensionOffsets != null) {
+            Float off = c.dimensionOffsets.get(lvl.dimension().location().toString());
+            if (off != null) t += off;
+        }
         boolean skyWorld = lvl.dimensionType().hasSkyLight();
         boolean sky = lvl.canSeeSky(pos.above());
         int sea = lvl.getSeaLevel();

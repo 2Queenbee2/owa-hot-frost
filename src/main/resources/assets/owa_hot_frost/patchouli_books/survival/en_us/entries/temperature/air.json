@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(li)The $(l)biome$(): snow is cold, deserts and the Nether are hot$(li)$(l)Night$() is colder$(li)$(l)Rain$() and snow storms cool you$(li)$(l)Water$() cools you$(li)$(l)Mountains$() get colder the higher you go$(li)$(l)Caves$() stay mild"
+      "text": "$(li)The $(l)biome$(): snow is cold, deserts are hot$(li)The $(l)Nether$() is very hot; $(l)the End$() is cold$(li)$(l)Night$() is colder$(li)$(l)Rain$() and snow storms cool you$(li)$(l)Water$() cools you$(li)$(l)Mountains$() get colder the higher you go$(li)$(l)Caves$() stay mild"
     },
     {
       "type": "patchouli:text",

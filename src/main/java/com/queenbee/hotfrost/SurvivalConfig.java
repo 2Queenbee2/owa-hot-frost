@@ -30,6 +30,8 @@ public final class SurvivalConfig {
         public String _climateReadme = "Climate uses each biome's vanilla temperature (snowy ~0, plains 0.8, desert 2.0). Between comfortLow and comfortHigh "
                 + "you slowly return to 0; outside it your body temperature moves by (distance outside) x driveScale per second, capped at maxDrivePerSecond.";
         public float comfortLow = 0.35f, comfortHigh = 1.05f, driveScale = 4f, maxDrivePerSecond = 5f, recoverPercent = 8f;
+        public String _dimensionReadme = "Added to the air temperature in a whole dimension. The Nether is already hot (2.0); the End's biomes are only mild (0.5), so it's pushed cold.";
+        public Map<String, Float> dimensionOffsets = new LinkedHashMap<>(Map.of("minecraft:the_nether", 0.4f, "minecraft:the_end", -0.8f));
         public float nightCooling = 0.25f, rainCooling = 0.2f, waterCooling = 0.3f, caveTemperature = 0.7f, altitudeCoolingPer100 = 0.6f;
 
         public String _sourcesReadme = "Blocks near you (within sourceRadius) warm (+) or cool (-) the air, fading with distance. Furnaces and campfires only count while lit.";
