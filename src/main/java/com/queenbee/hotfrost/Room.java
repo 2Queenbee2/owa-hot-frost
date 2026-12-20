@@ -18,7 +18,7 @@ import java.util.Set;
  * enough soul lanterns/torches make it cool.
  */
 public final class Room {
-    /** Lights the last checked room needs / has (for the hint message). */
+    /** Floor the last checked room has / its lights cover (for the hint message). */
     public static int lastNeed, lastWarm, lastCool;
 
     /** 0 = not a room, 1 = a room, flags: 2 warm, 4 cool. */
@@ -45,18 +45,17 @@ public final class Room {
             }
         }
         boolean opening = false;
-        int warm = 0, cool = 0;
+        int warm = 0, cool = 0;   // floor blocks covered
         for (BlockPos w : walls) {
             BlockState st = lvl.getBlockState(w);
             if (isOpening(st)) opening = true;
-            int k = light(st, c); if (k > 0) warm++; else if (k < 0) cool++;
+            int k = light(st, c); if (k > 0) warm += k; else if (k < 0) cool -= k;
         }
         if (!opening) return 0;
-        for (BlockPos in : inside) { int k = light(lvl.getBlockState(in), c); if (k > 0) warm++; else if (k < 0) cool++; }
-        // 1 light per roomFloorPerLight floor blocks (3x3 = 9 by default)
+        for (BlockPos in : inside) { int k = light(lvl.getBlockState(in), c); if (k > 0) warm += k; else if (k < 0) cool -= k; }
         Set<Long> floor = new HashSet<>();
         for (BlockPos in : inside) floor.add(((long) in.getX() << 32) ^ (in.getZ() & 0xffffffffL));
-        int need = Math.max(1, (int) Math.ceil(floor.size() / (double) Math.max(1, c.roomFloorPerLight)));
+        int need = floor.size();
         lastNeed = need; lastWarm = warm; lastCool = cool;
         return 1 | (warm >= need ? 2 : 0) | (cool >= need ? 4 : 0);
     }
@@ -70,13 +69,15 @@ public final class Room {
                 || b instanceof TransparentBlock || b instanceof IronBarsBlock;   // glass, stained/tinted glass, panes, bars
     }
 
-    /** +1 a warm light, -1 a cold light, 0 neither. Campfires/fires must be lit. */
+    /** Floor blocks a light covers: + warm, - cool, 0 neither. Campfires/fires must be lit. */
     static int light(BlockState st, SurvivalConfig.Settings c) {
         if (st.isAir()) return 0;
         if (st.hasProperty(BlockStateProperties.LIT) && !st.getValue(BlockStateProperties.LIT)) return 0;
         String id = BuiltInRegistries.BLOCK.getKey(st.getBlock()).toString();
-        if (c.roomWarmLights != null && c.roomWarmLights.contains(id)) return 1;
-        if (c.roomCoolLights != null && c.roomCoolLights.contains(id)) return -1;
+        Integer v = c.roomWarmLights == null ? null : c.roomWarmLights.get(id);
+        if (v != null) return Math.max(1, v);
+        v = c.roomCoolLights == null ? null : c.roomCoolLights.get(id);
+        if (v != null) return -Math.max(1, v);
         return 0;
     }
 

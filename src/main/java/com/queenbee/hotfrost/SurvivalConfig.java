@@ -62,15 +62,18 @@ public final class SurvivalConfig {
         public String _shelterReadme = "Multipliers on how fast you heat up or cool down. Lower = gentler. Sheltered = no sky above you.";
         public float shelterFactor = 0.6f, ownLandFactor = 0.75f;
         public String _roomReadme = "A room = walls, a roof and a floor all round, with at least one door, trapdoor, gate, glass or pane. "
-                + "Lights needed = 1 per roomFloorPerLight blocks of floor (9 = every 3x3). With that many roomWarmLights in it (placed on walls/ceiling/floor) the air is at least roomWarmAir; "
+                + "Each light heats (or cools) this many blocks of floor: torch 4 (2x2), lantern 9 (3x3), campfire 36 (6x6). The room counts once its lights cover its whole floor. With that many roomWarmLights in it (placed on walls/ceiling/floor) the air is at least roomWarmAir; "
                 + "with that many roomCoolLights it is at most roomCoolAir. Rooms bigger than roomMaxSize air blocks don't count.";
         public boolean rooms = true;
-        public int roomFloorPerLight = 9, roomMaxSize = 400;
+        public int roomMaxSize = 400;
         public float roomWarmAir = 0.7f, roomCoolAir = 0.9f;
-        public List<String> roomWarmLights = new java.util.ArrayList<>(List.of("minecraft:lantern", "minecraft:torch", "minecraft:wall_torch",
-                "minecraft:campfire", "minecraft:fire", "minecraft:furnace", "minecraft:smoker", "minecraft:blast_furnace"));
-        public List<String> roomCoolLights = new java.util.ArrayList<>(List.of("minecraft:soul_lantern", "minecraft:soul_torch",
-                "minecraft:soul_wall_torch", "minecraft:soul_campfire", "minecraft:soul_fire"));
+        public Map<String, Integer> roomWarmLights = new LinkedHashMap<>(Map.ofEntries(
+                Map.entry("minecraft:torch", 4), Map.entry("minecraft:wall_torch", 4), Map.entry("minecraft:lantern", 9),
+                Map.entry("minecraft:fire", 9), Map.entry("minecraft:furnace", 9), Map.entry("minecraft:smoker", 9),
+                Map.entry("minecraft:blast_furnace", 9), Map.entry("minecraft:campfire", 36)));
+        public Map<String, Integer> roomCoolLights = new LinkedHashMap<>(Map.ofEntries(
+                Map.entry("minecraft:soul_torch", 4), Map.entry("minecraft:soul_wall_torch", 4), Map.entry("minecraft:soul_lantern", 9),
+                Map.entry("minecraft:soul_fire", 9), Map.entry("minecraft:soul_campfire", 36)));
         public float steelHeatFactor = 0.75f, beastColdFactor = 0.75f, werewolfColdFactor = 0.7f, vampireColdFactor = 0.6f;
         public float leatherWarmthPerPiece = 1f;
 
@@ -131,13 +134,13 @@ public final class SurvivalConfig {
                     if (settings.heldItems != null) for (String k : new String[]{"minecraft:soul_torch", "minecraft:soul_lantern"}) settings.heldItems.put(k, d.heldItems.get(k));
                     settings.configVersion = 2;
                 }
-                if (settings.configVersion < 5) { settings.roomFloorPerLight = 9; }   // 1 light per 3x3 of floor
+                if (settings.configVersion < 6) { settings.roomWarmLights = new Settings().roomWarmLights; settings.roomCoolLights = new Settings().roomCoolLights; }   // lights cover floor area
                 if (settings.configVersion < 3) {   // vampires now drink blood instead of having no thirst
                     if (settings.noThirstRaces != null) { settings.noThirstRaces = new java.util.ArrayList<>(settings.noThirstRaces); settings.noThirstRaces.remove("vampire"); }
                     if (settings.bloodThirstRaces == null) settings.bloodThirstRaces = new java.util.ArrayList<>(List.of("vampire"));
                 }
             }
-            settings.configVersion = 5;
+            settings.configVersion = 6;
             Files.createDirectories(f.getParent());
             Files.writeString(f, GSON.toJson(settings), StandardCharsets.UTF_8);
         } catch (Exception e) {

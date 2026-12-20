@@ -57,7 +57,8 @@ public final class Climate {
             if (msg == null && room != 0 && Room.lastNeed > 0) {
                 boolean hot = t > c.comfortHigh;
                 int have = hot ? Room.lastCool : Room.lastWarm;
-                if (hot || t < c.comfortLow) msg = "This room needs " + (Room.lastNeed - have) + " more " + (hot ? "soul lantern" : "lantern") + (Room.lastNeed - have == 1 ? "" : "s") + " to stay " + (hot ? "cool." : "warm.");
+                int more = (int) Math.ceil((Room.lastNeed - have) / 9.0);   // in lanterns (3x3 each)
+                if (hot || t < c.comfortLow) msg = "This room needs " + more + " more " + (hot ? "soul lantern" : "lantern") + (more == 1 ? "" : "s") + " (or a " + (hot ? "soul campfire" : "campfire") + ") to stay " + (hot ? "cool." : "warm.");
             }
             if (msg != null) p.displayClientMessage(net.minecraft.network.chat.Component.literal(msg).withStyle(
                     (room & 4) != 0 && (room & 2) == 0 ? net.minecraft.ChatFormatting.AQUA : net.minecraft.ChatFormatting.GOLD), true);
