@@ -66,13 +66,13 @@ public final class Climate {
     /** Warmth or cold from blocks nearby, fading with distance. */
     static float sources(ServerLevel lvl, BlockPos at, SurvivalConfig.Settings c) {
         Map<Block, Float> map = SurvivalConfig.sources();
-        if (map.isEmpty()) return 0;
         int r = Math.max(1, Math.min(8, c.sourceRadius));
-        float sum = 0;
+        float sum = 0, water = 0;
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         for (int dx = -r; dx <= r; dx++) for (int dy = -r; dy <= r; dy++) for (int dz = -r; dz <= r; dz++) {
             m.set(at.getX() + dx, at.getY() + dy, at.getZ() + dz);
             BlockState st = lvl.getBlockState(m);
+            if (c.waterBlockCooling != 0 && st.getFluidState().is(net.minecraft.tags.FluidTags.WATER)) { water += c.waterBlockCooling; continue; }
             Float v = map.get(st.getBlock());
             if (v == null) continue;
             if (st.hasProperty(BlockStateProperties.LIT) && !st.getValue(BlockStateProperties.LIT)) continue;
@@ -80,6 +80,7 @@ public final class Climate {
             float w = 1f - d / (r + 1f);
             if (w > 0) sum += v * w;
         }
+        sum += Math.max(c.waterCoolingCap, water);
         return Math.max(-1f, Math.min(1.2f, sum));
     }
 

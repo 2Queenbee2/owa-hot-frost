@@ -14,11 +14,15 @@
     },
     {
       "type": "patchouli:text",
-      "text": "Blocks near you change the air too: $(l)campfires, fire, lava, torches, lanterns, magma$() and lit $(l)furnaces$() warm it; $(l)ice and snow$() cool it. The closer, the stronger."
+      "text": "Blocks near you change the air: $(l)campfires, fire, lava, torches, lanterns, magma$() and lit $(l)furnaces$() warm it. $(l)Water, ice, snow$() and anything $(l)soul$() (soul torches, soul lanterns, soul campfires) cool it. The closer, the stronger."
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)In your hands$(): a torch, lantern, blaze rod or lava bucket warms you. Ice, packed or blue ice, snowballs and a powder snow bucket cool you. Either hand works."
+      "text": "$(l)In your hands$(): a torch, lantern, blaze rod or lava bucket warms you. A soul torch or soul lantern, ice, snowballs and a powder snow bucket cool you. Either hand works."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Cooling a house$(): in the desert, a few $(l)soul lanterns$() or $(l)soul torches$() inside, or a pool of water, keep it cool. In the cold, a $(l)campfire$() or $(l)lanterns$() keep it warm."
     }
   ]
 }

@@ -39,18 +39,22 @@ public final class SurvivalConfig {
         public float sunWarming = 0.2f, snowCooling = 0.1f, powderSnowCooling = 0.3f, wetCooling = 0.2f, onFireHeat = 1.0f;
         public int wetSeconds = 30;
         public Map<String, Float> heldItems = new LinkedHashMap<>(Map.ofEntries(
-                Map.entry("minecraft:torch", 0.12f), Map.entry("minecraft:soul_torch", 0.08f), Map.entry("minecraft:lantern", 0.1f),
-                Map.entry("minecraft:soul_lantern", 0.07f), Map.entry("minecraft:lava_bucket", 0.4f), Map.entry("minecraft:blaze_rod", 0.2f),
+                Map.entry("minecraft:torch", 0.12f), Map.entry("minecraft:soul_torch", -0.1f), Map.entry("minecraft:lantern", 0.1f),
+                Map.entry("minecraft:soul_lantern", -0.1f), Map.entry("minecraft:lava_bucket", 0.4f), Map.entry("minecraft:blaze_rod", 0.2f),
                 Map.entry("minecraft:magma_block", 0.15f), Map.entry("minecraft:campfire", 0.1f), Map.entry("minecraft:ice", -0.1f),
                 Map.entry("minecraft:packed_ice", -0.15f), Map.entry("minecraft:blue_ice", -0.2f), Map.entry("minecraft:snowball", -0.04f),
                 Map.entry("minecraft:snow_block", -0.06f), Map.entry("minecraft:powder_snow_bucket", -0.2f)));
 
         public String _sourcesReadme = "Blocks near you (within sourceRadius) warm (+) or cool (-) the air, fading with distance. Furnaces and campfires only count while lit.";
         public int sourceRadius = 4;
+        public float waterBlockCooling = -0.015f, waterCoolingCap = -0.25f;
+        public int configVersion = 2;
         public Map<String, Float> heatSources = new LinkedHashMap<>(Map.ofEntries(
-                Map.entry("minecraft:lava", 0.6f), Map.entry("minecraft:fire", 0.4f), Map.entry("minecraft:soul_fire", 0.3f),
-                Map.entry("minecraft:campfire", 0.5f), Map.entry("minecraft:soul_campfire", 0.3f),
+                Map.entry("minecraft:lava", 0.6f), Map.entry("minecraft:fire", 0.4f), Map.entry("minecraft:soul_fire", -0.25f),
+                Map.entry("minecraft:campfire", 0.5f), Map.entry("minecraft:soul_campfire", -0.35f),
                 Map.entry("minecraft:torch", 0.06f), Map.entry("minecraft:wall_torch", 0.06f), Map.entry("minecraft:lantern", 0.05f),
+                Map.entry("minecraft:soul_torch", -0.06f), Map.entry("minecraft:soul_wall_torch", -0.06f), Map.entry("minecraft:soul_lantern", -0.06f),
+                Map.entry("minecraft:snow", -0.02f),
                 Map.entry("minecraft:magma_block", 0.15f), Map.entry("minecraft:furnace", 0.25f), Map.entry("minecraft:blast_furnace", 0.3f),
                 Map.entry("minecraft:smoker", 0.2f), Map.entry("minecraft:ice", -0.04f), Map.entry("minecraft:packed_ice", -0.06f),
                 Map.entry("minecraft:blue_ice", -0.09f), Map.entry("minecraft:snow_block", -0.03f), Map.entry("minecraft:powder_snow", -0.06f)));
@@ -105,6 +109,13 @@ public final class SurvivalConfig {
             if (Files.exists(f)) {
                 Settings s = GSON.fromJson(Files.readString(f, StandardCharsets.UTF_8), Settings.class);
                 if (s != null) settings = s;
+                if (settings.configVersion < 2) {   // soul fire, torches and lanterns are cold now; snow layers count
+                    Settings d = new Settings();
+                    for (String k : new String[]{"minecraft:soul_fire", "minecraft:soul_campfire", "minecraft:soul_torch", "minecraft:soul_wall_torch", "minecraft:soul_lantern", "minecraft:snow"})
+                        if (d.heatSources.containsKey(k)) settings.heatSources.put(k, d.heatSources.get(k));
+                    if (settings.heldItems != null) for (String k : new String[]{"minecraft:soul_torch", "minecraft:soul_lantern"}) settings.heldItems.put(k, d.heldItems.get(k));
+                    settings.configVersion = 2;
+                }
             }
             Files.createDirectories(f.getParent());
             Files.writeString(f, GSON.toJson(settings), StandardCharsets.UTF_8);
