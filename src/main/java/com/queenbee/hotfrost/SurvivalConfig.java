@@ -47,6 +47,17 @@ public final class SurvivalConfig {
         public float steelHeatFactor = 0.75f, beastColdFactor = 0.75f, werewolfColdFactor = 0.7f, vampireColdFactor = 0.6f;
         public float leatherWarmthPerPiece = 1f;
 
+        public String _insulationReadme = "Armor insulation, sewn on at the Sewing Table. insulators: item id or #tag -> \"warmth,cooling\". "
+                + "Items with fur/pelt in their name count as 3 warmth, silk/linen/cloth as 2 cooling. Each point lets insulationPercentPerPoint less "
+                + "heat or cold through, down to insulationFloorPercent. Leather armor also counts as leatherWarmthPerPiece warmth.";
+        public float insulationPercentPerPoint = 5f, insulationFloorPercent = 15f;
+        public int slotsHelmet = 2, slotsChest = 3, slotsLegs = 3, slotsBoots = 2;
+        public Map<String, String> insulators = new LinkedHashMap<>(Map.ofEntries(
+                Map.entry("#minecraft:wool", "2,0"), Map.entry("#minecraft:wool_carpets", "1,0"),
+                Map.entry("minecraft:leather", "1,1"), Map.entry("minecraft:rabbit_hide", "1,1"), Map.entry("minecraft:feather", "1,1"),
+                Map.entry("#minecraft:leaves", "0,2"), Map.entry("minecraft:phantom_membrane", "0,2"), Map.entry("minecraft:kelp", "0,1"),
+                Map.entry("minecraft:string", "0,1")));
+
         public String _effectsReadme = "At +/-50 you start to suffer (thirst or hunger drain), at +/-75 you slow down, at +/-100 you take 1 damage every damageEverySeconds.";
         public int damageEverySeconds = 3;
 

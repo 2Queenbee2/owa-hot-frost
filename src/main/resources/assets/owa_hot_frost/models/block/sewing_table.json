@@ -1,0 +1,1 @@
+{ "parent": "minecraft:block/cube_bottom_top", "textures": { "top": "owa_hot_frost:block/sewing_table_top", "bottom": "minecraft:block/oak_planks", "side": "owa_hot_frost:block/sewing_table_side" } }

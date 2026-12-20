@@ -28,6 +28,18 @@ public final class Survival {
     public static final DeferredItem<Item> PURIFIED_WATER = ITEMS.register("purified_water_bottle",
             () -> new PurifiedWaterItem(new Item.Properties().stacksTo(16).craftRemainder(Items.GLASS_BOTTLE)));
 
+    public static final DeferredRegister.DataComponents COMPONENTS = DeferredRegister.createDataComponents(HotFrost.MODID);
+    /** Insulation sewn onto a piece of armor: the item ids of the materials, in order. */
+    public static final java.util.function.Supplier<net.minecraft.core.component.DataComponentType<java.util.List<String>>> INSULATION =
+            COMPONENTS.registerComponentType("insulation", b -> b.persistent(com.mojang.serialization.Codec.STRING.listOf())
+                    .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8.apply(net.minecraft.network.codec.ByteBufCodecs.list())));
+
+    public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(HotFrost.MODID);
+    public static final net.neoforged.neoforge.registries.DeferredBlock<SewingTableBlock> SEWING_TABLE = BLOCKS.register("sewing_table",
+            () -> new SewingTableBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
+                    .mapColor(net.minecraft.world.level.material.MapColor.WOOD).strength(2.5f).sound(net.minecraft.world.level.block.SoundType.WOOD)));
+    public static final DeferredItem<net.minecraft.world.item.BlockItem> SEWING_TABLE_ITEM = ITEMS.registerSimpleBlockItem("sewing_table", SEWING_TABLE);
+
     public static final DeferredRegister<MobEffect> EFFECTS = DeferredRegister.create(Registries.MOB_EFFECT, HotFrost.MODID);
     static final class Plain extends MobEffect { Plain(MobEffectCategory c, int color) { super(c, color); } }
     public static final DeferredHolder<MobEffect, MobEffect> SICK = EFFECTS.register("thirst_sickness", () -> new Plain(MobEffectCategory.HARMFUL, 0x7A8F2B));
@@ -36,6 +48,8 @@ public final class Survival {
 
     public static void register(IEventBus modBus) {
         ATTACH.register(modBus);
+        COMPONENTS.register(modBus);
+        BLOCKS.register(modBus);
         ITEMS.register(modBus);
         EFFECTS.register(modBus);
         modBus.addListener(Survival::tabs);
@@ -43,6 +57,7 @@ public final class Survival {
 
     static void tabs(BuildCreativeModeTabContentsEvent e) {
         if (e.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) e.accept(PURIFIED_WATER.get());
+        if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(SEWING_TABLE_ITEM.get());
     }
 
     public static Stats of(net.minecraft.world.entity.player.Player p) { return p.getData(STATS); }

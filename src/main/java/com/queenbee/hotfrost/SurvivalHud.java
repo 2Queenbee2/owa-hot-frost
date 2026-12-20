@@ -129,6 +129,23 @@ public final class SurvivalHud {
         }
     }
 
+    /** Armor shows its insulation; materials show what they'd add. */
+    @SubscribeEvent
+    public static void tooltip(net.neoforged.neoforge.event.entity.player.ItemTooltipEvent e) {
+        var st = e.getItemStack();
+        var tip = e.getToolTip();
+        if (st.getItem() instanceof net.minecraft.world.item.ArmorItem) {
+            int[] v = Insulation.of(st);
+            int used = Insulation.sewn(st).size(), max = Insulation.slots(st);
+            if (v[0] > 0 || v[1] > 0 || used > 0)
+                tip.add(net.minecraft.network.chat.Component.literal("🔥 " + v[0] + " warmth   ❄ " + v[1] + " cooling").withStyle(net.minecraft.ChatFormatting.GOLD));
+            if (max > 0) tip.add(net.minecraft.network.chat.Component.literal("Insulation " + used + " / " + max + " (Sewing Table)").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+            return;
+        }
+        int[] m = Insulation.material(st);
+        if (m != null) tip.add(net.minecraft.network.chat.Component.literal("Insulation: +" + m[0] + " warmth, +" + m[1] + " cooling").withStyle(net.minecraft.ChatFormatting.DARK_AQUA));
+    }
+
     @SubscribeEvent
     public static void loggedOut(ClientPlayerNetworkEvent.LoggingOut e) { SurvivalClientState.clear(); }
 

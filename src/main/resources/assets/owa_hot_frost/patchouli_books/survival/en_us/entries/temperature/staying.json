@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(li)$(l)Shelter$(): with a roof over your head, the weather affects you less$(li)$(l)Your kingdom's land$() is gentler too$(li)$(l)Leather armor$() keeps you warm (more insulation is coming soon)$(li)Light a $(l)campfire$() in the cold, or find shade and water in the heat"
+      "text": "$(li)$(l)Shelter$(): with a roof over your head, the weather affects you less$(li)$(l)Your kingdom's land$() is gentler too$(li)$(l)Insulate your armor$() at a $(l)Sewing Table$() (next entry)$(li)Light a $(l)campfire$() in the cold, or find shade and water in the heat"
     },
     {
       "type": "patchouli:text",

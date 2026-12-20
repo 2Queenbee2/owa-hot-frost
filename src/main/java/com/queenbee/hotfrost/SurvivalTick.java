@@ -71,12 +71,12 @@ public final class SurvivalTick {
             if (Climate.onOwnLand(p)) drive *= c.ownLandFactor;
             if (drive > 0) {
                 if ("STEEL".equals(f)) drive *= c.steelHeatFactor;
-                drive *= Math.max(0.1f, 1f - Insulation.cooling(p) * 0.08f);
+                drive *= Insulation.letThrough(Insulation.cooling(p));
             } else {
                 if ("BEAST".equals(f)) drive *= c.beastColdFactor;
                 if (Links.WEREWOLF.equals(race)) drive *= c.werewolfColdFactor;
                 if (Links.VAMPIRE.equals(race)) drive *= c.vampireColdFactor;
-                drive *= Math.max(0.1f, 1f - Insulation.warmth(p) * 0.08f);
+                drive *= Insulation.letThrough(Insulation.warmth(p));
             }
             drive = Math.max(-c.maxDrivePerSecond, Math.min(c.maxDrivePerSecond, drive));
             s.temp += drive;

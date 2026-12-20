@@ -2,5 +2,6 @@
   "item.owa_hot_frost.purified_water_bottle": "Purified Water Bottle",
   "effect.owa_hot_frost.thirst_sickness": "Thirst Sickness",
   "effect.owa_hot_frost.warmed": "Warm Belly",
-  "effect.owa_hot_frost.cooled": "Cooled Down"
+  "effect.owa_hot_frost.cooled": "Cooled Down",
+  "block.owa_hot_frost.sewing_table": "Sewing Table"
 }

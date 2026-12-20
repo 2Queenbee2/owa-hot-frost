@@ -1,0 +1,24 @@
+{
+  "name": "Insulating Armor",
+  "icon": "owa_hot_frost:sewing_table",
+  "category": "owa_hot_frost:temperature",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Sew materials onto armor at a $(l)Sewing Table$(): hold the armor in your $(l)main hand$() and the material in your $(l)off hand$(), then use the table.$(br2)$(l)Warmth$() keeps out the cold; $(l)cooling$() keeps out the heat."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(li)Wool: 2 warmth$(li)Carpet: 1 warmth$(li)Leather, rabbit hide, feathers: 1 of each$(li)Leaves, phantom membrane: 2 cooling$(li)String, kelp: 1 cooling$(li)Furs and pelts from mods: 3 warmth$(li)Silk and cloth from mods: 2 cooling"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Room: helmet 2, chestplate 3, leggings 3, boots 2. Leather armor is already a little warm.$(br2)Each point keeps out 5% (up to 85%). The armor's tooltip shows its totals.$(br2)$(l)Shears$() in your off hand unpick everything and give the materials back."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)Sewing Table$(): string, wool, string on top; planks, crafting table, planks in the middle; planks in both bottom corners."
+    }
+  ]
+}
