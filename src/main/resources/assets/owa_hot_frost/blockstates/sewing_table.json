@@ -1,1 +1,19 @@
-{ "variants": { "": { "model": "owa_hot_frost:block/sewing_table" } } }
+{
+  "variants": {
+    "facing=north": {
+      "model": "owa_hot_frost:block/sewing_table"
+    },
+    "facing=east": {
+      "model": "owa_hot_frost:block/sewing_table",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "owa_hot_frost:block/sewing_table",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "owa_hot_frost:block/sewing_table",
+      "y": 270
+    }
+  }
+}

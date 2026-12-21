@@ -1,0 +1,32 @@
+newmtl tex0
+Kd 1 1 1
+map_Kd #tex0
+
+newmtl tex1
+Kd 1 1 1
+map_Kd #tex1
+
+newmtl tex2
+Kd 1 1 1
+map_Kd #tex2
+
+newmtl tex3
+Kd 1 1 1
+map_Kd #tex3
+
+newmtl tex4
+Kd 1 1 1
+map_Kd #tex4
+
+newmtl tex5
+Kd 1 1 1
+map_Kd #tex5
+
+newmtl tex6
+Kd 1 1 1
+map_Kd #tex6
+
+newmtl tex7
+Kd 1 1 1
+map_Kd #tex7
+

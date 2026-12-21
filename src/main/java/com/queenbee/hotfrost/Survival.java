@@ -37,7 +37,7 @@ public final class Survival {
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(HotFrost.MODID);
     public static final net.neoforged.neoforge.registries.DeferredBlock<SewingTableBlock> SEWING_TABLE = BLOCKS.register("sewing_table",
             () -> new SewingTableBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
-                    .mapColor(net.minecraft.world.level.material.MapColor.WOOD).strength(2.5f).sound(net.minecraft.world.level.block.SoundType.WOOD)));
+                    .mapColor(net.minecraft.world.level.material.MapColor.WOOD).strength(2.5f).sound(net.minecraft.world.level.block.SoundType.WOOD).noOcclusion()));
     public static final DeferredItem<net.minecraft.world.item.BlockItem> SEWING_TABLE_ITEM = ITEMS.registerSimpleBlockItem("sewing_table", SEWING_TABLE);
 
     public static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, HotFrost.MODID);

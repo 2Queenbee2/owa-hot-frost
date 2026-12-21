@@ -1,1 +1,55 @@
-{ "parent": "minecraft:block/cube_bottom_top", "textures": { "top": "owa_hot_frost:block/sewing_table_top", "bottom": "minecraft:block/oak_planks", "side": "owa_hot_frost:block/sewing_table_side" } }
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:obj",
+  "model": "owa_hot_frost:models/block/sewing_table.obj",
+  "flip_v": false,
+  "automatic_culling": false,
+  "textures": {
+    "tex0": "owa_hot_frost:block/sewing_machine_0",
+    "tex1": "owa_hot_frost:block/sewing_machine_1",
+    "tex2": "owa_hot_frost:block/sewing_machine_2",
+    "tex3": "owa_hot_frost:block/sewing_machine_3",
+    "tex4": "owa_hot_frost:block/sewing_machine_4",
+    "tex5": "owa_hot_frost:block/sewing_machine_5",
+    "tex6": "owa_hot_frost:block/sewing_machine_6",
+    "tex7": "owa_hot_frost:block/sewing_machine_7",
+    "particle": "owa_hot_frost:block/sewing_machine_1"
+  },
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.7,
+        0.7,
+        0.7
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.6,
+        0.6,
+        0.6
+      ]
+    }
+  },
+  "render_type": "minecraft:cutout"
+}
