@@ -17,6 +17,11 @@ public final class SurvivalCommands {
     public static void register(CommandDispatcher<CommandSourceStack> d) {
         d.register(Commands.literal("survival")
                 .executes(c -> status(c.getSource().getPlayerOrException()))
+                .then(Commands.literal("debug").executes(c -> {
+                        ServerPlayer p = c.getSource().getPlayerOrException();
+                        p.sendSystemMessage(Component.literal("Heat sources: " + Climate.debugSources(p.serverLevel(), p.blockPosition(), SurvivalConfig.get())).withStyle(ChatFormatting.YELLOW));
+                        return 1;
+                    }))
                 .then(Commands.literal("guide").executes(c -> SurvivalGuide.give(c.getSource().getPlayerOrException())))
                 .then(Commands.literal("admin").requires(s -> s.hasPermission(2))
                         .then(Commands.literal("reload").executes(c -> {

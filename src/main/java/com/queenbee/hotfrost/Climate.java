@@ -102,5 +102,29 @@ public final class Climate {
 
     static boolean onOwnLand(ServerPlayer p) { return Links.onOwnLand(p); }
 
+    /** Debug readout: what the source scan sees around a position. */
+    static String debugSources(ServerLevel lvl, BlockPos at, SurvivalConfig.Settings c) {
+        Map<Block, Float> map = SurvivalConfig.sources();
+        int r = Math.max(1, Math.min(8, c.sourceRadius));
+        float sum = 0; int matched = 0, unlit = 0;
+        java.util.Map<String, Integer> names = new java.util.TreeMap<>();
+        BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
+        for (int dx = -r; dx <= r; dx++) for (int dy = -r; dy <= r; dy++) for (int dz = -r; dz <= r; dz++) {
+            m.set(at.getX() + dx, at.getY() + dy, at.getZ() + dz);
+            BlockState st = lvl.getBlockState(m);
+            Float v = map.get(st.getBlock());
+            if (v == null) continue;
+            if (st.hasProperty(BlockStateProperties.LIT) && !st.getValue(BlockStateProperties.LIT)) { unlit++; continue; }
+            float d = (float) Math.sqrt(dx * dx + dy * dy + dz * dz);
+            float w = 1f - d / (r + 1f);
+            if (w > 0) {
+                sum += v * w; matched++;
+                names.merge(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(st.getBlock()).toString(), 1, Integer::sum);
+            }
+        }
+        return "table=" + map.size() + " radius=" + r + " matched=" + matched + " unlit=" + unlit
+                + " sum=" + String.format("%.2f", sum) + " scan=" + String.format("%.2f", sources(lvl, at, c)) + " " + names;
+    }
+
     private Climate() {}
 }
