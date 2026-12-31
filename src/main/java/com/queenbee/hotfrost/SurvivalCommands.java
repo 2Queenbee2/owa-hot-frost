@@ -51,9 +51,12 @@ public final class SurvivalCommands {
         SurvivalConfig.Settings c = SurvivalConfig.get();
         String feel = s.temp <= -75 ? "freezing" : s.temp <= -50 ? "very cold" : s.temp <= -20 ? "chilly"
                 : s.temp >= 75 ? "overheating" : s.temp >= 50 ? "very hot" : s.temp >= 20 ? "warm" : "comfortable";
-        String air = s.lastLevel < c.comfortLow ? "cold" : s.lastLevel > c.comfortHigh ? "hot" : "mild";
+        boolean paused = SurvivalTick.exempt(p);
+        float level = paused ? Climate.air(p, c, null) : s.lastLevel;   // creative/spectator: body temp is frozen, so read the air live
+        String air = level < c.comfortLow ? "cold" : level > c.comfortHigh ? "hot" : "mild";
         p.sendSystemMessage(Component.literal("You feel " + feel + " (" + Math.round(s.temp) + "). The air here is " + air
-                + String.format(Locale.ROOT, " (%.2f).", s.lastLevel)).withStyle(ChatFormatting.GOLD));
+                + String.format(Locale.ROOT, " (%.2f).", level)).withStyle(ChatFormatting.GOLD));
+        if (paused) p.sendSystemMessage(Component.literal("Temperature is paused in creative/spectator. Switch to survival to feel it.").withStyle(ChatFormatting.GRAY));
         if (SurvivalTick.thirstFor(p)) p.sendSystemMessage(Component.literal("Thirst: " + s.thirst + " / 20.").withStyle(ChatFormatting.AQUA));
         else p.sendSystemMessage(Component.literal("You don't get thirsty.").withStyle(ChatFormatting.GRAY));
         return 1;
