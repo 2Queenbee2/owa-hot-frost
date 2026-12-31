@@ -21,13 +21,11 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Sewing Table: a treadle sewing machine that opens the sewing screen (armor + insulating material = insulated armor). */
+/** Sewing Table: a full-block work table that opens the sewing screen (armor + insulating material = insulated armor). */
 public class SewingTableBlock extends Block {
     private static final Component TITLE = Component.literal("Sewing Table");
     public static final net.minecraft.world.level.block.state.properties.DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
     /** The machine is long side to side and narrow front to back. */
-    private static final VoxelShape NORTH_SOUTH = Block.box(1, 0, 3.5, 15, 16, 12.5);
-    private static final VoxelShape EAST_WEST = Block.box(3.5, 0, 1, 12.5, 16, 15);
 
     public SewingTableBlock(Properties p) {
         super(p);
@@ -51,7 +49,7 @@ public class SewingTableBlock extends Block {
 
     @Override
     protected VoxelShape getShape(BlockState s, BlockGetter level, BlockPos pos, CollisionContext ctx) {
-        return s.getValue(FACING).getAxis() == Direction.Axis.Z ? NORTH_SOUTH : EAST_WEST;
+        return net.minecraft.world.phys.shapes.Shapes.block();
     }
 
     @Override
