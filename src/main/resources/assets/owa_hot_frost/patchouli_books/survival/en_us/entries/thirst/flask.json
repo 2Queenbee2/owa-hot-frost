@@ -1,0 +1,17 @@
+{
+  "name": "Leather Flask",
+  "icon": "owa_hot_frost:water_flask",
+  "category": "owa_hot_frost:thirst",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "A $(l)Leather Flask$() holds $(l)5 sips$() of water. The bar under it shows how full it is.$(br2)$(li)$(l)Right-click water$() to fill it. River water is dirty, just like a water bottle.$(li)$(l)Right-click a lit campfire$() to boil it. Clean water never makes you sick.$(li)Right-click anywhere else to take a sip."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "owa_hot_frost:water_flask",
+      "text": "Filling it at water again makes all of it dirty, so boil it after every refill."
+    }
+  ]
+}

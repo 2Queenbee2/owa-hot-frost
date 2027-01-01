@@ -18,7 +18,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
 import java.util.function.Supplier;
 
-/** Registries for the survival module: player data, the purified water bottle, and the three status effects. */
+/** Registries for the survival module: player data, the purified water bottle, the leather flask, and the three status effects. */
 public final class Survival {
     public static final DeferredRegister<AttachmentType<?>> ATTACH = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, HotFrost.MODID);
     public static final Supplier<AttachmentType<Stats>> STATS = ATTACH.register("survival",
@@ -35,6 +35,7 @@ public final class Survival {
                     .networkSynchronized(net.minecraft.network.codec.ByteBufCodecs.STRING_UTF8.apply(net.minecraft.network.codec.ByteBufCodecs.list())));
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(HotFrost.MODID);
+    public static final DeferredItem<Item> WATER_FLASK = ITEMS.register("water_flask", () -> new WaterFlaskItem(new Item.Properties()));
     public static final net.neoforged.neoforge.registries.DeferredBlock<SewingTableBlock> SEWING_TABLE = BLOCKS.register("sewing_table",
             () -> new SewingTableBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
                     .mapColor(net.minecraft.world.level.material.MapColor.WOOD).strength(2.5f).sound(net.minecraft.world.level.block.SoundType.WOOD)));
@@ -61,7 +62,12 @@ public final class Survival {
     }
 
     static void tabs(BuildCreativeModeTabContentsEvent e) {
-        if (e.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) e.accept(PURIFIED_WATER.get());
+        if (e.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
+            e.accept(PURIFIED_WATER.get());
+            net.minecraft.world.item.ItemStack flask = new net.minecraft.world.item.ItemStack(WATER_FLASK.get());
+            flask.setDamageValue(WaterFlaskItem.SIPS);   // starts empty
+            e.accept(flask);
+        }
         if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(SEWING_TABLE_ITEM.get());
     }
 

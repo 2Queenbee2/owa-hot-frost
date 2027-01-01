@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [" L ", "LBL", "LLL"],
+  "key": {
+    "L": { "item": "minecraft:leather" },
+    "B": { "item": "minecraft:glass_bottle" }
+  },
+  "result": {
+    "id": "owa_hot_frost:water_flask",
+    "count": 1,
+    "components": { "minecraft:damage": 5 }
+  }
+}

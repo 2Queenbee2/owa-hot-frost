@@ -172,6 +172,10 @@ public final class SurvivalTick {
         int gain = 0; String mode = "";
         boolean dirty = false;
         if (st.is(Survival.PURIFIED_WATER.get())) { gain = c.purifiedThirst; mode = "cool"; }
+        else if (st.is(Survival.WATER_FLASK.get())) {   // the stack as it was before the sip
+            if (WaterFlaskItem.purified(st)) { gain = c.purifiedThirst; mode = "cool"; }
+            else { gain = c.waterBottleThirst; dirty = true; }
+        }
         else {
             PotionContents pc = st.get(DataComponents.POTION_CONTENTS);
             if (pc != null && pc.is(Potions.WATER)) { gain = c.waterBottleThirst; dirty = true; }
