@@ -1,0 +1,26 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "vampirism"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "type": "neoforge:components",
+      "items": "owa_hot_frost:blood_flask",
+      "components": {
+        "minecraft:damage": 5
+      }
+    },
+    {
+      "item": "vampirism:human_heart"
+    }
+  ],
+  "result": {
+    "id": "owa_hot_frost:blood_flask",
+    "count": 1
+  }
+}

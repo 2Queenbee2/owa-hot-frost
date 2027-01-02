@@ -17,7 +17,7 @@
       "type": "patchouli:text",
       "flag": "mod:vampirism",
       "title": "Blood Flask",
-      "text": "With Vampirism installed, put an $(l)empty$() Leather Flask and a $(l)human heart$() in a crafting table to make a $(l)Blood Flask$().$(br2)$(li)It holds $(l)5 sips$(). Each sip fills a $(l)vampire's$() blood; anyone else gets $(l)Nausea$().$(li)When it's empty, you get your Leather Flask back.$(li)$(l)Refill:$() right-click a $(l)Blood Container$() with the empty flask, or craft it again with a heart."
+      "text": "With Vampirism installed, put an $(l)empty$() Leather Flask and a $(l)human heart$() in a crafting table to make a $(l)Blood Flask$().$(br2)$(li)It holds $(l)5 sips$(). Each sip fills a $(l)vampire's$() blood; anyone else gets $(l)Nausea$().$(li)When it's empty it stays a Blood Flask.$(li)$(l)Refill an empty one$() by right-clicking a $(l)Blood Container$(), or craft it with another human heart."
     },
     {
       "type": "patchouli:crafting",
