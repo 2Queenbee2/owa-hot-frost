@@ -9,7 +9,11 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "owa_hot_frost:water_flask"
+      "type": "neoforge:components",
+      "items": "owa_hot_frost:water_flask",
+      "components": {
+        "minecraft:damage": 5
+      }
     },
     {
       "item": "vampirism:human_heart"

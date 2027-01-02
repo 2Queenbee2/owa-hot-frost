@@ -37,21 +37,6 @@ public class BloodFlaskItem extends Item {
     @Override public boolean isBookEnchantable(ItemStack s, ItemStack book) { return false; }
     @Override public boolean isValidRepairItem(ItemStack s, ItemStack repair) { return false; }
 
-    /** Refill from a Blood Container (or anything holding Vampirism blood). */
-    @Override
-    public net.minecraft.world.InteractionResult useOn(net.minecraft.world.item.context.UseOnContext ctx) {
-        ItemStack s = ctx.getItemInHand();
-        Level level = ctx.getLevel();
-        int missing = SIPS - sips(s);
-        if (missing <= 0) return net.minecraft.world.InteractionResult.PASS;
-        if (level.isClientSide) return net.minecraft.world.InteractionResult.SUCCESS;   // the server decides
-        int got = BloodFill.drain(level, ctx.getClickedPos(), ctx.getClickedFace(), missing);
-        if (got <= 0) return net.minecraft.world.InteractionResult.PASS;
-        s.setDamageValue(Math.max(0, s.getDamageValue() - got));
-        level.playSound(null, ctx.getClickedPos(), net.minecraft.sounds.SoundEvents.BOTTLE_FILL, net.minecraft.sounds.SoundSource.PLAYERS, 1f, 0.8f);
-        return net.minecraft.world.InteractionResult.CONSUME;
-    }
-
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player p, InteractionHand hand) {
         ItemStack s = p.getItemInHand(hand);
@@ -85,6 +70,6 @@ public class BloodFlaskItem extends Item {
     public void appendHoverText(ItemStack s, TooltipContext ctx, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.literal(sips(s) + " / " + SIPS + " sips of blood").withStyle(ChatFormatting.DARK_RED));
         lines.add(Component.literal("Feeds vampires. Don't drink it if you're not one.").withStyle(ChatFormatting.DARK_GRAY));
-        lines.add(Component.literal("Refill at a Blood Container.").withStyle(ChatFormatting.DARK_GRAY));
+        lines.add(Component.literal("When empty, refill the flask at a Blood Container.").withStyle(ChatFormatting.DARK_GRAY));
     }
 }
