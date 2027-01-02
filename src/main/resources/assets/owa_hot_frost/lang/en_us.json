@@ -4,5 +4,6 @@
   "effect.owa_hot_frost.warmed": "Warm Belly",
   "effect.owa_hot_frost.cooled": "Cooled Down",
   "block.owa_hot_frost.sewing_table": "Sewing Table",
-  "item.owa_hot_frost.water_flask": "Leather Flask"
+  "item.owa_hot_frost.water_flask": "Leather Flask",
+  "item.owa_hot_frost.blood_flask": "Blood Flask"
 }

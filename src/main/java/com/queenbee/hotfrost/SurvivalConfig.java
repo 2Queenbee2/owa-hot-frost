@@ -99,6 +99,8 @@ public final class SurvivalConfig {
                 + "when their Vampirism blood bar goes up (biting), bloodToThirst thirst per point of blood, or bloodBottleThirst for drinking any blood bottle. Water and other drinks don't help them.";
         public List<String> bloodThirstRaces = new java.util.ArrayList<>(List.of("vampire"));
         public float bloodThirstMultiplier = 0.5f, bloodToThirst = 1f;
+        public int bloodFlaskBlood = 4;   // Vampirism blood a vampire gets from each sip of a Blood Flask (their blood bar is 20)
+        public int bloodFlaskNauseaSeconds = 10;   // Nausea for anyone else who drinks from a Blood Flask
         public int bloodBottleThirst = 6;   // thirst a vampire gets from drinking any blood bottle (Vampirism, Butchery...), on top of the blood bar
 
         public String _drinkReadme = "Thirst from drinks. Water bottles and sips from rivers can make you sick (dirtyChancePercent) unless purified (cook a water bottle) "

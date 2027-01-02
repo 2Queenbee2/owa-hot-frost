@@ -36,6 +36,7 @@ public final class Survival {
 
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(HotFrost.MODID);
     public static final DeferredItem<Item> WATER_FLASK = ITEMS.register("water_flask", () -> new WaterFlaskItem(new Item.Properties()));
+    public static final DeferredItem<Item> BLOOD_FLASK = ITEMS.register("blood_flask", () -> new BloodFlaskItem(new Item.Properties()));
     public static final net.neoforged.neoforge.registries.DeferredBlock<SewingTableBlock> SEWING_TABLE = BLOCKS.register("sewing_table",
             () -> new SewingTableBlock(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of()
                     .mapColor(net.minecraft.world.level.material.MapColor.WOOD).strength(2.5f).sound(net.minecraft.world.level.block.SoundType.WOOD)));
@@ -67,6 +68,7 @@ public final class Survival {
             net.minecraft.world.item.ItemStack flask = new net.minecraft.world.item.ItemStack(WATER_FLASK.get());
             flask.setDamageValue(WaterFlaskItem.SIPS);   // starts empty
             e.accept(flask);
+            if (net.neoforged.fml.ModList.get().isLoaded("vampirism")) e.accept(BLOOD_FLASK.get());
         }
         if (e.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) e.accept(SEWING_TABLE_ITEM.get());
     }

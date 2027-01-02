@@ -12,6 +12,17 @@
       "type": "patchouli:crafting",
       "recipe": "owa_hot_frost:water_flask",
       "text": "Filling it at water again makes all of it dirty, so boil it after every refill."
+    },
+    {
+      "type": "patchouli:text",
+      "flag": "mod:vampirism",
+      "title": "Blood Flask",
+      "text": "With Vampirism installed, put a Leather Flask and a $(l)human heart$() in a crafting table to make a $(l)Blood Flask$().$(br2)$(li)It holds $(l)5 sips$().$(li)Each sip fills a $(l)vampire's$() blood, like a blood bottle.$(li)Anyone else gets $(l)Nausea$().$(li)When it's empty, you get your Leather Flask back."
+    },
+    {
+      "type": "patchouli:crafting",
+      "flag": "mod:vampirism",
+      "recipe": "owa_hot_frost:blood_flask"
     }
   ]
 }

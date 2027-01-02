@@ -21,7 +21,8 @@ public final class Links {
     private static Method factionOf, hudFrame;
     private static Method handlerOf, currentFaction, factionId;
     private static Method kingdomOf, landKingdom;
-    private static Method vampGet, bloodLevel;
+    private static Method vampGet, bloodLevel, drinkBlood;
+    private static Object noContext;
 
     private static void init() {
         if (tried) return;
@@ -37,6 +38,11 @@ public final class Links {
             Class<?> vp = Class.forName("de.teamlapen.vampirism.entity.player.vampire.VampirePlayer");
             vampGet = vp.getMethod("get", Player.class);
             bloodLevel = vp.getMethod("getBloodLevel");
+        } catch (Throwable ignored) {}
+        try {
+            Class<?> ctx = Class.forName("de.teamlapen.vampirism.api.entity.player.vampire.IDrinkBloodContext");
+            noContext = ctx.getMethod("none").invoke(null);
+            drinkBlood = Class.forName("de.teamlapen.vampirism.api.entity.vampire.IVampire").getMethod("drinkBlood", int.class, float.class, ctx);
         } catch (Throwable ignored) {}
         try { kingdomOf = Class.forName("com.queenbee.owakingdoms.KingdomsBridge").getMethod("of", UUID.class); } catch (Throwable ignored) {}
         try { landKingdom = Class.forName("com.queenbee.owakingdoms.land.Land").getMethod("landKingdom", Entity.class); } catch (Throwable ignored) {}
@@ -67,6 +73,14 @@ public final class Links {
         init();
         if (vampGet == null) return -1;
         try { Object v = vampGet.invoke(null, p); return v == null ? -1 : (int) bloodLevel.invoke(v); } catch (Throwable t) { return -1; }
+    }
+
+    /** Gives a vampire Vampirism blood, like drinking a blood bottle. False if Vampirism isn't there. */
+    public static boolean drinkBlood(Player p, int amount, float saturation) {
+        init();
+        if (vampGet == null || drinkBlood == null) return false;
+        try { Object v = vampGet.invoke(null, p); if (v == null) return false; drinkBlood.invoke(v, amount, saturation, noContext); return true; }
+        catch (Throwable t) { return false; }
     }
 
     /** True when the player stands on their own kingdom's land. */
