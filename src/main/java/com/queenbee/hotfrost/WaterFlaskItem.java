@@ -65,6 +65,19 @@ public class WaterFlaskItem extends Item {
         Level level = ctx.getLevel();
         BlockPos pos = ctx.getClickedPos();
         BlockState bs = level.getBlockState(pos);
+        // An empty flask on a Blood Container becomes a Blood Flask.
+        if (!(bs.getBlock() instanceof CampfireBlock) && sips(ctx.getItemInHand()) <= 0 && ctx.getPlayer() != null) {
+            if (level.isClientSide) return InteractionResult.PASS;
+            int got = BloodFill.drain(level, pos, ctx.getClickedFace(), BloodFlaskItem.SIPS);
+            if (got > 0) {
+                ItemStack blood = new ItemStack(Survival.BLOOD_FLASK.get());
+                blood.setDamageValue(BloodFlaskItem.SIPS - got);
+                ctx.getPlayer().setItemInHand(ctx.getHand(), blood);
+                level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 1f, 0.8f);
+                return InteractionResult.CONSUME;
+            }
+            return InteractionResult.PASS;
+        }
         if (!(bs.getBlock() instanceof CampfireBlock) || !bs.getValue(CampfireBlock.LIT)) return InteractionResult.PASS;
         ItemStack s = ctx.getItemInHand();
         Player p = ctx.getPlayer();
